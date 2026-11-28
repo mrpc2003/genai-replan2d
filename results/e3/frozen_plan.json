@@ -1,0 +1,126 @@
+{
+ "created_utc": "2026-11-21T05:30:16.900649+00:00",
+ "code_rev": "0f2e325",
+ "budgets_ms": [
+  5.0,
+  20.0,
+  100.0
+ ],
+ "budget_mapping": {
+  "5": {
+   "cfg": "ddpm-ddim16-K4",
+   "val_success": 0.992962962962963,
+   "val_mean_latency_ms": 3.855591540535291,
+   "runner_up": "ddpm-ddim8-K4"
+  },
+  "20": {
+   "cfg": "ddpm-ddpm64-K4",
+   "val_success": 0.9959259259259259,
+   "val_mean_latency_ms": 12.704631323339763,
+   "runner_up": "ddpm-ddim32-K4"
+  },
+  "100": {
+   "cfg": "ddpm-ddpm64-K4",
+   "val_success": 0.9959259259259259,
+   "val_mean_latency_ms": 12.704631323339763,
+   "runner_up": "ddpm-ddim32-K4"
+  }
+ },
+ "selection_rule": "각 예산에서 3개 학습 시드의 평균 val 성공률이 가장 높은 DDPM 구성, 동률이면 평균 전체 지연이 짧은 구성",
+ "test_cfgs": [
+  "ddpm-ddim16-K4",
+  "ddpm-ddpm64-K4",
+  "ddpm-ddpm64-K2",
+  "ddpm-ddim16-K2",
+  "single",
+  "twohead",
+  "planner"
+ ],
+ "test_splits": [
+  "id_test",
+  "ood_test"
+ ],
+ "test_repeats": 5,
+ "test_eval_seed": 3011,
+ "val_repeats": 3,
+ "val_eval_seed": 2611,
+ "bootstrap": {
+  "n_boot": 2000,
+  "seed": 20261121
+ },
+ "bootstrap_rule": "parent_scene_id 군집을 장면 유형 구성 층 안에서 복원 추출, 백분위 95%, 모든 방법에 같은 재표집",
+ "weights": "ema",
+ "checkpoints": {
+  "ddpm": {
+   "11": {
+    "path": "ddpm_s11/ckpt_360000.pt",
+    "update": 360000,
+    "sha256": "b583917238fe4cf66e36536f2e521e661a9f9a175feaa34b1bbbeb34a781b5b9"
+   },
+   "29": {
+    "path": "ddpm_s29/ckpt_360000.pt",
+    "update": 360000,
+    "sha256": "6dc01c6ec2d873db8478720b00982ad226337cb7e9469f071c4b9f0b3658b34e"
+   },
+   "47": {
+    "path": "ddpm_s47/ckpt_360000.pt",
+    "update": 360000,
+    "sha256": "ef4f98ccb94afb34ab00148db84ad8ec6ade0cf84d7746447402c61892dfe952"
+   }
+  },
+  "single": {
+   "11": {
+    "path": "single_s11/ckpt_080000.pt",
+    "update": 80000,
+    "sha256": "67182328398f960471266928c23b399e8a7be6d8e27337584a74174651d63c49"
+   },
+   "29": {
+    "path": "single_s29/ckpt_080000.pt",
+    "update": 80000,
+    "sha256": "86af12f7e35a247fef857150e80372ff42d5563317ac672085af671bb6e30646"
+   },
+   "47": {
+    "path": "single_s47/ckpt_080000.pt",
+    "update": 80000,
+    "sha256": "f7e47f11efdac4bdddc8e6948fcc17f1f3cda8b0475aac2c02b77ba571928b2a"
+   }
+  },
+  "twohead": {
+   "11": {
+    "path": "twohead_s11/ckpt_040000.pt",
+    "update": 40000,
+    "sha256": "15bf1e96a0ef5621c397bfcc1b448131738bac9051725c90ff794a60ba2d677e"
+   },
+   "29": {
+    "path": "twohead_s29/ckpt_040000.pt",
+    "update": 40000,
+    "sha256": "cb0fc1a619dbf5b4867f804d7f4d5e2fe09c64545557355e339801ca3c205a3d"
+   },
+   "47": {
+    "path": "twohead_s47/ckpt_040000.pt",
+    "update": 40000,
+    "sha256": "e569898a6d9b6548f14b7a122ccd15f8392c56e2cf61a7e8ff04a4bdb0d71a17"
+   }
+  }
+ },
+ "device": "cuda:0",
+ "data_sha256": {
+  "train": {
+   "scenes.jsonl": "1d7485fa39bd7b9f7a55b5a27bc2711d04f74dcd2c6fca3146bce8054bddfd0d",
+   "demos.jsonl": "022dcb1a77243f431e1e34070b317163ea7377a3437204ccfd06015ddfa70861"
+  },
+  "val": {
+   "scenes.jsonl": "10efbf894c35c1d4a63acdc1ab3f4f44f853076b049a137149cc2b1ac35a0c76",
+   "demos.jsonl": "054a24c80328d57c23174cbeb37c4b77a2ee67b3d42efb1a09cacc92bc730ea6"
+  },
+  "id_test": {
+   "scenes.jsonl": "52eea9b02e39e3c6df56c4a77bacf6d7fc5b2e7fc884de3329e0e4554d151aea",
+   "demos.jsonl": "d78e0ee022f03900cfb0498eac20144465486f466299916763d6dd30719fed0a"
+  },
+  "ood_test": {
+   "scenes.jsonl": "33f8bff4cd1491a0d7b207218057b9741502e0e27168282dd8ca7d59eb682021",
+   "demos.jsonl": "32b3b77c0fb6f65bdbd2294a0a0b754c828d30f813cfe2ef462829c591da1fad"
+  }
+ },
+ "val_scene_limit": null
+}

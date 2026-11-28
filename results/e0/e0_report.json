@@ -1,0 +1,1304 @@
+{
+ "experiment": "E0",
+ "code_rev": "207a4b4",
+ "env": {
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.31"
+ },
+ "handmade": [
+  {
+   "id": "H01",
+   "note": "양쪽 우회 기본. 장애물이 정중앙",
+   "hand": [
+    0.15,
+    0.5
+   ],
+   "goal": [
+    0.85,
+    0.5
+   ],
+   "obstacle": [
+    0.4,
+    0.3,
+    0.6,
+    0.7
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.26,
+    "gap_down": 0.26,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "down",
+     "up"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.26,
+    "gap_down": 0.26,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "down",
+    "plan_length": 0.8863961030678928,
+    "plan_vertices": [
+     [
+      0.15,
+      0.5
+     ],
+     [
+      0.375,
+      0.27499999999999997
+     ],
+     [
+      0.625,
+      0.27499999999999997
+     ],
+     [
+      0.85,
+      0.5
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     0.9000220086973483,
+     0.9106098506672574,
+     0.8986364721292373,
+     0.9170957577045343
+    ],
+    "demo_min_clearance": [
+     0.011673040934585988,
+     0.016678535376546733,
+     0.011006810651689791,
+     0.019673853631065052
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H02",
+   "note": "양쪽 우회. 위 간격이 생성 규칙의 최소값 0.02",
+   "hand": [
+    0.1,
+    0.7
+   ],
+   "goal": [
+    0.9,
+    0.7
+   ],
+   "obstacle": [
+    0.42,
+    0.5,
+    0.58,
+    0.94
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.02,
+    "gap_down": 0.46,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "down"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.020000000000000018,
+    "gap_down": 0.46,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "down",
+    "plan_length": 0.9520242583635657,
+    "plan_vertices": [
+     [
+      0.1,
+      0.7
+     ],
+     [
+      0.39499999999999996,
+      0.475
+     ],
+     [
+      0.605,
+      0.475
+     ],
+     [
+      0.9,
+      0.7
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.006779477582556272,
+     0.00811427610041246,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     1.0064008421160486,
+     1.0089013494260972,
+     0.9619628359314484,
+     0.9769825883582526
+    ],
+    "demo_min_clearance": [
+     0.006779477582556259,
+     0.008114276100412487,
+     0.011006810651689791,
+     0.019673853631065052
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H03",
+   "note": "아래 간격 0.019. 생성 규칙(0.02 이상)에 못 미쳐 아래는 통로로 세지 않는다",
+   "hand": [
+    0.1,
+    0.3
+   ],
+   "goal": [
+    0.9,
+    0.3
+   ],
+   "obstacle": [
+    0.42,
+    0.059,
+    0.58,
+    0.5
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.46,
+    "gap_down": 0.019,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 4
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.45999999999999996,
+    "gap_down": 0.018999999999999996,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.9520242583635659,
+    "plan_vertices": [
+     [
+      0.1,
+      0.3
+     ],
+     [
+      0.39499999999999996,
+      0.525
+     ],
+     [
+      0.605,
+      0.525
+     ],
+     [
+      0.9,
+      0.3
+     ]
+    ],
+    "n_demos": {
+     "up": 4
+    },
+    "demo_margins": [
+     0.008336520467293005,
+     0.01083926768827335,
+     0.015503405325844896,
+     0.01983692681553252
+    ],
+    "demo_lengths": [
+     0.9574973166497824,
+     0.9616804181252663,
+     0.9696546734422343,
+     0.9772729291198684
+    ],
+    "demo_min_clearance": [
+     0.008336520467293052,
+     0.010839267688273369,
+     0.015503405325844932,
+     0.019836926815532507
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H04",
+   "note": "위쪽만 가능. 장애물 높이 최소 0.35, 바닥에 붙음",
+   "hand": [
+    0.15,
+    0.25
+   ],
+   "goal": [
+    0.85,
+    0.3
+   ],
+   "obstacle": [
+    0.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.61,
+    "gap_down": -0.04,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 4
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.61,
+    "gap_down": -0.04,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.7445615780373034,
+    "plan_vertices": [
+     [
+      0.15,
+      0.25
+     ],
+     [
+      0.375,
+      0.375
+     ],
+     [
+      0.625,
+      0.375
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ],
+    "n_demos": {
+     "up": 4
+    },
+    "demo_margins": [
+     0.008336520467293005,
+     0.01083926768827335,
+     0.015503405325844896,
+     0.01983692681553252
+    ],
+    "demo_lengths": [
+     0.7479062025638835,
+     0.7505187328507489,
+     0.755629590038225,
+     0.7606667162817223
+    ],
+    "demo_min_clearance": [
+     0.008336520467292996,
+     0.010839267688273369,
+     0.015503405325844877,
+     0.019836926815532507
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H05",
+   "note": "위쪽만 가능. 장애물 높이 최대 0.94, 위 간격 0.02",
+   "hand": [
+    0.15,
+    0.5
+   ],
+   "goal": [
+    0.85,
+    0.5
+   ],
+   "obstacle": [
+    0.4,
+    0.0,
+    0.6,
+    0.94
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.02,
+    "gap_down": -0.04,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 4
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.020000000000000018,
+    "gap_down": -0.04,
+    "feasible": [
+     "up"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 1.2831505214633538,
+    "plan_vertices": [
+     [
+      0.15,
+      0.5
+     ],
+     [
+      0.375,
+      0.965
+     ],
+     [
+      0.625,
+      0.965
+     ],
+     [
+      0.85,
+      0.5
+     ]
+    ],
+    "n_demos": {
+     "up": 4
+    },
+    "demo_margins": [
+     0.005889738791278136,
+     0.0065571380502062295,
+     0.0078009080868919785,
+     0.008956513817475347
+    ],
+    "demo_lengths": [
+     1.2857594733079027,
+     1.2877200476325719,
+     1.291381958972304,
+     1.294793801177529
+    ],
+    "demo_min_clearance": [
+     0.005889738791278187,
+     0.0065571380502061904,
+     0.007800908086891933,
+     0.008956513817475309
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H06",
+   "note": "아래쪽만 가능. H04를 y=0.5에 대해 뒤집은 장면",
+   "hand": [
+    0.15,
+    0.75
+   ],
+   "goal": [
+    0.85,
+    0.7
+   ],
+   "obstacle": [
+    0.4,
+    0.65,
+    0.6,
+    1.0
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": -0.04,
+    "gap_down": 0.61,
+    "feasible": [
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "down"
+    ],
+    "n_demos": {
+     "down": 4
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": -0.040000000000000036,
+    "gap_down": 0.61,
+    "feasible": [
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "down",
+    "plan_length": 0.7445615780373034,
+    "plan_vertices": [
+     [
+      0.15,
+      0.75
+     ],
+     [
+      0.375,
+      0.625
+     ],
+     [
+      0.625,
+      0.625
+     ],
+     [
+      0.85,
+      0.7
+     ]
+    ],
+    "n_demos": {
+     "down": 4
+    },
+    "demo_margins": [
+     0.008336520467293005,
+     0.01083926768827335,
+     0.015503405325844896,
+     0.01983692681553252
+    ],
+    "demo_lengths": [
+     0.7479062025638837,
+     0.7505187328507489,
+     0.755629590038225,
+     0.7606667162817223
+    ],
+    "demo_min_clearance": [
+     0.008336520467293052,
+     0.010839267688273369,
+     0.015503405325844932,
+     0.019836926815532507
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H07",
+   "note": "기존 경로가 그대로 유효. 재계획이 필요 없다",
+   "hand": [
+    0.15,
+    0.3
+   ],
+   "goal": [
+    0.85,
+    0.3
+   ],
+   "obstacle": [
+    0.4,
+    0.6,
+    0.6,
+    0.8
+   ],
+   "expected": {
+    "nominal_blocked": false,
+    "gap_up": 0.16,
+    "gap_down": 0.56,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "down"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": false,
+    "gap_up": 0.15999999999999992,
+    "gap_down": 0.5599999999999999,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "down",
+    "plan_length": 0.7,
+    "plan_vertices": [
+     [
+      0.15,
+      0.3
+     ],
+     [
+      0.85,
+      0.3
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     1.4128553397899264,
+     1.4283980182575713,
+     0.7,
+     0.7
+    ],
+    "demo_min_clearance": [
+     0.011673040934585988,
+     0.016678535376546733,
+     0.13,
+     0.13
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H08",
+   "note": "불가능. 팽창 장애물이 위아래 경계를 모두 넘는다",
+   "hand": [
+    0.15,
+    0.5
+   ],
+   "goal": [
+    0.85,
+    0.5
+   ],
+   "obstacle": [
+    0.4,
+    0.03,
+    0.6,
+    0.97
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": -0.01,
+    "gap_down": -0.01,
+    "feasible": [],
+    "plan_success": false,
+    "plan_sides": [
+     "none"
+    ],
+    "n_demos": {}
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": -0.010000000000000009,
+    "gap_down": -0.010000000000000002,
+    "feasible": [],
+    "plan_success": false,
+    "plan_side": "none",
+    "plan_length": null,
+    "plan_vertices": null,
+    "n_demos": {},
+    "demo_margins": [],
+    "demo_lengths": [],
+    "demo_min_clearance": []
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H09",
+   "note": "OOD 폭 0.34. 현재 위치와 목표가 장애물에 가장 가까운 x",
+   "hand": [
+    0.22,
+    0.5
+   ],
+   "goal": [
+    0.78,
+    0.5
+   ],
+   "obstacle": [
+    0.28,
+    0.3,
+    0.62,
+    0.7
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.26,
+    "gap_down": 0.26,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "down",
+     "up"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.26,
+    "gap_down": 0.26,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.8800987860027525,
+    "plan_vertices": [
+     [
+      0.22,
+      0.5
+     ],
+     [
+      0.255,
+      0.725
+     ],
+     [
+      0.645,
+      0.725
+     ],
+     [
+      0.78,
+      0.5
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     0.9015844484308715,
+     0.9180617972275014,
+     0.8994142970595508,
+     0.9280645789368337
+    ],
+    "demo_min_clearance": [
+     0.011673040934585988,
+     0.016678535376546733,
+     0.011006810651689791,
+     0.019673853631065052
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H10",
+   "note": "직선 경로가 팽창 장애물 윗변 위에 정확히 놓임. 접촉은 무효",
+   "hand": [
+    0.15,
+    0.5
+   ],
+   "goal": [
+    0.85,
+    0.5
+   ],
+   "obstacle": [
+    0.4,
+    0.2,
+    0.6,
+    0.48
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.700081863759083,
+    "plan_vertices": [
+     [
+      0.15,
+      0.5
+     ],
+     [
+      0.375,
+      0.505
+     ],
+     [
+      0.85,
+      0.5
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     0.700453255569818,
+     0.7009367160424318,
+     1.0557982915477688,
+     1.0783856655269044
+    ],
+    "demo_min_clearance": [
+     0.005572268191393067,
+     0.007877504808709027,
+     0.011006810651689791,
+     0.019673853631065025
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H11",
+   "note": "직선 경로가 윗변에서 2×TOL 위. 유효",
+   "hand": [
+    0.15,
+    0.5000002
+   ],
+   "goal": [
+    0.85,
+    0.5000002
+   ],
+   "obstacle": [
+    0.4,
+    0.2,
+    0.6,
+    0.48
+   ],
+   "expected": {
+    "nominal_blocked": false,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": false,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.7,
+    "plan_vertices": [
+     [
+      0.15,
+      0.5000002
+     ],
+     [
+      0.85,
+      0.5000002
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     0.7,
+     0.7,
+     1.0557986251463918,
+     1.0783860056097532
+    ],
+    "demo_min_clearance": [
+     2.0000000000575113e-07,
+     2.0000000000575113e-07,
+     0.011006810651689791,
+     0.019673853631065025
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  },
+  {
+   "id": "H12",
+   "note": "직선 경로가 윗변에서 0.5×TOL 위. TOL 안쪽이라 접촉으로 본다",
+   "hand": [
+    0.15,
+    0.50000005
+   ],
+   "goal": [
+    0.85,
+    0.50000005
+   ],
+   "obstacle": [
+    0.4,
+    0.2,
+    0.6,
+    0.48
+   ],
+   "expected": {
+    "nominal_blocked": true,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_sides": [
+     "up"
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    }
+   },
+   "actual": {
+    "nominal_blocked": true,
+    "gap_up": 0.48,
+    "gap_down": 0.16,
+    "feasible": [
+     "up",
+     "down"
+    ],
+    "plan_success": true,
+    "plan_side": "up",
+    "plan_length": 0.7000818621219677,
+    "plan_vertices": [
+     [
+      0.15,
+      0.50000005
+     ],
+     [
+      0.625,
+      0.505
+     ],
+     [
+      0.85,
+      0.50000005
+     ]
+    ],
+    "n_demos": {
+     "up": 2,
+     "down": 2
+    },
+    "demo_margins": [
+     0.011673040934586008,
+     0.016678535376546698,
+     0.011006810651689791,
+     0.01967385363106504
+    ],
+    "demo_lengths": [
+     0.7004532516889829,
+     0.7009367104325835,
+     1.0557983749474187,
+     1.0783857505476113
+    ],
+    "demo_min_clearance": [
+     0.005572294322617866,
+     0.007877531191379386,
+     0.011006810651689791,
+     0.019673853631065025
+    ]
+   },
+   "checks": {
+    "nominal_blocked": true,
+    "nominal_blocked_exact": true,
+    "gap_up": true,
+    "gap_down": true,
+    "feasible_sides": true,
+    "plan_success": true,
+    "plan_side": true,
+    "plan_valid_exact": true,
+    "demo_counts": true,
+    "demos_valid_exact": true
+   },
+   "pass": true
+  }
+ ],
+ "boundary": [
+  {
+   "id": "B01",
+   "note": "양 끝점은 안전하지만 선분이 장애물을 가로지름",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B02",
+   "note": "대각선이 팽창 왼위 모서리 (0.38, 0.72)를 정확히 지남",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B03",
+   "note": "B02를 위로 0.5×TOL 평행이동. TOL 안쪽이라 무효",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B04",
+   "note": "B02를 위로 4×TOL 평행이동. 모서리에서 충분히 떨어져 유효",
+   "expected_valid": true,
+   "actual_valid": true,
+   "reasons": [],
+   "exact_valid": true,
+   "pass": true
+  },
+  {
+   "id": "B05",
+   "note": "팽창 윗변 y=0.72 위에 겹쳐 놓인 선분",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B06",
+   "note": "윗변에서 2×TOL 위를 지나는 수평 선분",
+   "expected_valid": true,
+   "actual_valid": true,
+   "reasons": [],
+   "exact_valid": true,
+   "pass": true
+  },
+  {
+   "id": "B07",
+   "note": "팽창 장애물 안에 통째로 들어간 선분",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B08",
+   "note": "끝점이 축소 테이블 경계 y=0.98 위. 접촉은 무효",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "table"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B09",
+   "note": "끝점이 축소 테이블 경계에서 2×TOL 안쪽",
+   "expected_valid": true,
+   "actual_valid": true,
+   "reasons": [],
+   "exact_valid": true,
+   "pass": true
+  },
+  {
+   "id": "B10",
+   "note": "끝점이 테이블 밖(y=1.01)",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "table"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B11",
+   "note": "NaN 좌표",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "nonfinite"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B12",
+   "note": "Inf 좌표",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "nonfinite"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B13",
+   "note": "길이 0 선분(같은 점 반복), 장애물 밖",
+   "expected_valid": true,
+   "actual_valid": true,
+   "reasons": [],
+   "exact_valid": true,
+   "pass": true
+  },
+  {
+   "id": "B14",
+   "note": "길이 0 선분이 팽창 장애물 변 위",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  },
+  {
+   "id": "B15",
+   "note": "수직 선분이 팽창 왼쪽 변에서 2×TOL 왼쪽",
+   "expected_valid": true,
+   "actual_valid": true,
+   "reasons": [],
+   "exact_valid": true,
+   "pass": true
+  },
+  {
+   "id": "B16",
+   "note": "수직 선분이 팽창 왼쪽 변에서 0.5×TOL 왼쪽",
+   "expected_valid": false,
+   "actual_valid": false,
+   "reasons": [
+    "obstacle"
+   ],
+   "exact_valid": false,
+   "pass": true
+  }
+ ],
+ "summary": {
+  "handmade_pass": 12,
+  "handmade_total": 12,
+  "boundary_pass": 16,
+  "boundary_total": 16
+ },
+ "seconds": 0.074
+}

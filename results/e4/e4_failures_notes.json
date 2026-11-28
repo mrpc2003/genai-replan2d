@@ -1,0 +1,18 @@
+{
+ "panels": [
+  "id_test: no valid candidate: obstacle crossing\nddpm-ddpm64-K4, id_test-up-0014 (up_only), rep 0",
+  "id_test: blocked side proposed\nddpm-ddpm64-K4, id_test-up-0034 (up_only), rep 1",
+  "id_test: both-side scene, one side only\nddpm-ddpm64-K4, id_test-both-0000 (both), rep 0",
+  "id_test: single MLP: mean path into obstacle\nsingle, id_test-both-0000 (both), rep 0",
+  "id_test: two-head MLP failure\ntwohead, id_test-up-0007 (up_only), rep 0",
+  "ood_test: no valid candidate: obstacle crossing\nddpm-ddpm64-K4, ood_test-both-0007 (both), rep 0",
+  "ood_test: blocked side proposed\nddpm-ddpm64-K4, ood_test-down-0063 (down_only), rep 1",
+  "ood_test: both-side scene, one side only\nddpm-ddpm64-K4, ood_test-both-0001 (both), rep 0",
+  "ood_test: single MLP: mean path into obstacle\nsingle, ood_test-both-0000 (both), rep 0",
+  "ood_test: two-head MLP failure\ntwohead, ood_test-both-0004 (both), rep 0"
+ ],
+ "missing": [
+  "id_test: no case for 'mixed-side candidate' (ddpm-ddpm64-K4)",
+  "ood_test: no case for 'mixed-side candidate' (ddpm-ddpm64-K4)"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "plan_sha256": "9302af4717415b7f44a2190373bd3f3681acb72f708d5b0736d9079f90dd7e84",
+ "code_rev": "f3aa858",
+ "started_utc": "2026-11-21T05:31:29.433294+00:00",
+ "before": {
+  "gpus": [
+   "0, 567 MiB, 0 %",
+   "1, 3 MiB, 0 %"
+  ],
+  "compute_apps": [
+   "3725348, 558 MiB"
+  ],
+  "loadavg": [
+   "4.03",
+   "6.83",
+   "17.86"
+  ],
+  "self_pid": 3725348
+ },
+ "env": {
+  "python": "3.12.16",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.5.4",
+  "platform": "Linux-5.15.0-186-generic-x86_64-with-glibc2.31",
+  "cpu_count": 96,
+  "torch_threads": 4,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "gpu_vram_gb": 95.0,
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "nvidia_driver": "580.173.02"
+ },
+ "torch_threads": 4,
+ "id_test": {
+  "n_records": 28500,
+  "seconds": 167.2795519977808,
+  "n_scenes": 300
+ },
+ "ood_test": {
+  "n_records": 28500,
+  "seconds": 164.19085016287863,
+  "n_scenes": 300
+ },
+ "after": {
+  "gpus": [
+   "0, 699 MiB, 0 %",
+   "1, 3 MiB, 0 %"
+  ],
+  "compute_apps": [
+   "3725348, 690 MiB"
+  ],
+  "loadavg": [
+   "4.72",
+   "5.34",
+   "13.82"
+  ],
+  "self_pid": 3725348
+ }
+}

@@ -1,0 +1,4 @@
+CPU(s):                                  48
+Model name:                              AMD EPYC 9B45
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.82.07, 2430 MHz
+3.11.18 2.10.0+cu128

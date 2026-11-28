@@ -1,0 +1,2 @@
+f367d37f25f708612443725f5899a7695a9df9fa76dd6ef1669207da5d7e0739  sim/p3/franka_descriptor_fingers.yaml
+2b676d908913aedb80fec5289f1c718354acaeecf39b45210937d3c7b4fcb11c  ../runs/p3v2_probe/self_matrix.json

@@ -1,0 +1,112 @@
+{
+ "collision": "fingers",
+ "desc": "/content/w/project/sim/p3/franka_descriptor_fingers.yaml",
+ "fixed_joints": {
+  "panda_finger_joint1": 0.0,
+  "panda_finger_joint2": 0.0
+ },
+ "n_spheres": 63,
+ "splits": {
+  "test": {
+   "n": 2642,
+   "contact": 191,
+   "finger_contact": 190,
+   "other_contact": 1,
+   "finger_contact_flagged": 0.9789473684210527,
+   "other_contact_flagged": 0.0,
+   "contact_free_still_valid": 0.9538963688290494,
+   "tags_on_flagged": {
+    "obstacle": 299,
+    "ground": 1
+   },
+   "by_cfg": {
+    "ddpm-ddim16-K4": {
+     "n": 499,
+     "contact": 6,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.9639278557114228
+    },
+    "ddpm-ddim8-K8": {
+     "n": 500,
+     "contact": 15,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.926
+    },
+    "ddpm-ddpm64-K4": {
+     "n": 497,
+     "contact": 4,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.9637826961770624
+    },
+    "rrt": {
+     "n": 496,
+     "contact": 117,
+     "contact_flagged": 0.9572649572649573,
+     "v2_valid": 0.6975806451612904
+    },
+    "single": {
+     "n": 152,
+     "contact": 43,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.618421052631579
+    },
+    "twohead": {
+     "n": 498,
+     "contact": 6,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.963855421686747
+    }
+   }
+  },
+  "ood_test": {
+   "n": 2636,
+   "contact": 166,
+   "finger_contact": 159,
+   "other_contact": 7,
+   "finger_contact_flagged": 0.9937106918238994,
+   "other_contact_flagged": 0.0,
+   "contact_free_still_valid": 0.9222672064777327,
+   "tags_on_flagged": {
+    "obstacle": 350
+   },
+   "by_cfg": {
+    "ddpm-ddim16-K4": {
+     "n": 499,
+     "contact": 14,
+     "contact_flagged": 0.9285714285714286,
+     "v2_valid": 0.9298597194388778
+    },
+    "ddpm-ddim8-K8": {
+     "n": 500,
+     "contact": 22,
+     "contact_flagged": 0.9545454545454546,
+     "v2_valid": 0.902
+    },
+    "ddpm-ddpm64-K4": {
+     "n": 496,
+     "contact": 9,
+     "contact_flagged": 0.8888888888888888,
+     "v2_valid": 0.9475806451612904
+    },
+    "rrt": {
+     "n": 494,
+     "contact": 78,
+     "contact_flagged": 0.9487179487179487,
+     "v2_valid": 0.7307692307692307
+    },
+    "single": {
+     "n": 159,
+     "contact": 21,
+     "contact_flagged": 1.0,
+     "v2_valid": 0.6666666666666666
+    },
+    "twohead": {
+     "n": 488,
+     "contact": 22,
+     "contact_flagged": 0.9545454545454546,
+     "v2_valid": 0.889344262295082
+    }
+   }
+  }
+ }
+}

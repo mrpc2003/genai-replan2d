@@ -1,0 +1,11 @@
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+codex_logs/
+data/
+runs/
+runs_local/
+report/out/

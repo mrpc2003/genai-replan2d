@@ -1,0 +1,12 @@
+scene=ood_test_00040 main_cfg=ddpm-ddim16-K8
+[93mJoint 'panda_finger_joint2' is specified as a mimic joint, but its control chain ['panda_finger_joint2' -> 'panda_finger_joint1'] terminates with a joint ['panda_finger_joint1'] that is not a c-space coordinate. Mimic attributes will be ignored.
+[0mood_test_00040 {'ddpm-ddim16-K8': (True, 4.971401692532851e-07, [True, False, False, True, True, True, True, False]), 'twohead': (False, None, [False, False]), 'single': (False, None, [False]), 'rrt': (True, None, [True])}
+/content/w/jobs/07_figure.sh: line 13: 38119 Segmentation fault      (core dumped) $PY sim/p3/isaac_figure.py --cands results/p3v2/fig_candidates.json --methods "$MAIN" twohead rrt --out results/p3v2/render > ../logs/render.txt 2>&1
+render rc=139
+total 1448
+drwxr-xr-x 2 root root   4096 Nov 27 06:45 .
+drwxr-xr-x 4 root root   4096 Nov 27 06:45 ..
+-rw-r--r-- 1 root root 552615 Nov 27 06:45 ood_test_00040_ddpm-ddim16-K8.png
+-rw-r--r-- 1 root root 456326 Nov 27 06:45 ood_test_00040_rrt.png
+-rw-r--r-- 1 root root 460413 Nov 27 06:45 ood_test_00040_twohead.png
+JOB07_OK

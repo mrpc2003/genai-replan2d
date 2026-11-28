@@ -1,0 +1,18 @@
+"""환경과 생성 상수."""
+R = 0.02
+TOL = 1e-7
+H = 16
+DELTA = 0.005
+TEACHER_MARGIN_MAX = 0.02
+CORRIDOR_FRAC = 0.45
+MIN_GAP = 0.02
+HAND_X = (0.08, 0.22)
+GOAL_X = (0.78, 0.92)
+HAND_GOAL_Y = (0.20, 0.80)
+OBS_CX = (0.45, 0.55)
+OBS_W_ID = (0.12, 0.22)
+OBS_W_OOD = (0.26, 0.34)
+BOTH_H = (0.20, 0.60)
+ONE_SIDE_H = (0.35, 0.94)
+PARK_DY = 1.5
+ENDPOINT_EPS = 1e-12

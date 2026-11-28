@@ -1,0 +1,214 @@
+== 설치본 설정 파일과 v1 서버 파일 비교(같아야 v1과 같은 로봇 모델)
+f91201b9270bea28fe72ae5466365ba410b373e0e46de7ec3fe36c0af9d2dc59  /content/isv/lib/python3.11/site-packages/isaacsim/exts/isaacsim.robot_motion.motion_generation/motion_policy_configs/franka/rmpflow/robot_descriptor.yaml
+f91201b9270bea28fe72ae5466365ba410b373e0e46de7ec3fe36c0af9d2dc59  ../v1ref/robot_descriptor.yaml
+e9024642e7952cbcaec0ae14425bf1cd19d674d3c98eeef3793913f63a8101b6  /content/isv/lib/python3.11/site-packages/isaacsim/exts/isaacsim.robot_motion.motion_generation/motion_policy_configs/franka/lula_franka_gen.urdf
+e9024642e7952cbcaec0ae14425bf1cd19d674d3c98eeef3793913f63a8101b6  ../v1ref/lula_franka_gen.urdf
+STL=/content/isv/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.importer.urdf/data/urdf/robots/franka_description/meshes/collision/finger.stl
+eade0765d87446c8833d88511a4c46573baba2e8eacc15b975aecd123d740296  /content/isv/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.importer.urdf/data/urdf/robots/franka_description/meshes/collision/finger.stl
+eade0765d87446c8833d88511a4c46573baba2e8eacc15b975aecd123d740296  ../v1ref/finger.stl
+== Isaac 손가락 기본값
+/content/w/jobs/01_fingers.sh: line 15:  2532 Segmentation fault      (core dumped) $PY sim/p3/isaac_replay.py --print-fingers --paths results/p3/test_paths.jsonl.gz --data ../v1ref/test.npz --out /dev/null > ../logs/fingers_isaac.txt 2>&1
+isaac rc=139
+[0mP3_FINGERS [6e-06, 1.2e-05]
+finger_open=0.0000
+{"stl": "/content/isv/lib/python3.11/site-packages/isaacsim/exts/isaacsim.asset.importer.urdf/data/urdf/robots/franka_description/meshes/collision/finger.stl", "finger_open": 0.0, "n_points": 400036, "centers": [[0.0, 0.0139, 0.008], [0.0, 0.0131, 0.0207], [0.0, 0.0116, 0.0333], [0.0, 0.01, 0.046]], "radii": [0.019, 0.017, 0.016, 0.015], "mesh_min": [-0.0104, 0.0001, 0.0], "mesh_max": [0.0106, 0.0262, 0.0539], "spheres_min": [-0.019, -0.0051, -0.011], "spheres_max": [0.019, 0.0329, 0.061]}
+== v2 check_env(구 대응·Lula 대조·자기충돌 표)
+[93mJoint 'panda_finger_joint2' is specified as a mimic joint, but its control chain ['panda_finger_joint2' -> 'panda_finger_joint1'] terminates with a joint ['panda_finger_joint1'] that is not a c-space coordinate. Mimic attributes will be ignored.
+[0m[93mJoint 'panda_finger_joint2' is specified as a mimic joint, but its control chain ['panda_finger_joint2' -> 'panda_finger_joint1'] terminates with a joint ['panda_finger_joint1'] that is not a c-space coordinate. Mimic attributes will be ignored.
+[0m[93mJoint 'panda_finger_joint2' is specified as a mimic joint, but its control chain ['panda_finger_joint2' -> 'panda_finger_joint1'] terminates with a joint ['panda_finger_joint1'] that is not a c-space coordinate. Mimic attributes will be ignored.
+[0m{
+ "sphere_pos_max_err_m": 4.440892098500626e-16,
+ "ee_pos_max_err_m": 4.440892098500626e-16,
+ "obstacle_dist_max_err_m": 0.11071001800580815,
+ "obstacle_dist_max_err_m_outside": 6.661338147750939e-16,
+ "lula_collision_agree": 1.0,
+ "self_matrix_seconds": 0.19834605400001237,
+ "self_enabled_pairs": 44,
+ "default_flags": {
+  "nonfinite": false,
+  "joint_limit": false,
+  "obstacle": false,
+  "ground": false,
+  "self": false
+ },
+ "random_flag_rates": {
+  "nonfinite": 0.0,
+  "joint_limit": 0.0,
+  "obstacle": 0.0445,
+  "ground": 0.0975,
+  "self": 0.0635
+ },
+ "check_8paths_ms_cpu": 14.31460930000128,
+ "check_valid_cpu": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "check_tags_cpu": [
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ ],
+ "modes_cpu": [
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other"
+ ],
+ "dense_points_cpu": 211,
+ "check_8paths_ms_cuda": 1.8423884000014823,
+ "check_valid_cuda": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "check_tags_cuda": [
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ ],
+ "modes_cuda": [
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other"
+ ],
+ "dense_points_cuda": 211,
+ "ik_pos_err": {
+  "-0.3,0.1": 2.5633867722918424e-07,
+  "-0.3,0.2": 1.1678552980232126e-07,
+  "-0.3,0.3": 7.024574502079162e-07,
+  "0.3,0.1": 3.365445551822832e-07,
+  "0.3,0.2": 7.134442586986811e-07,
+  "0.3,0.3": 2.3709542906757974e-07
+ }
+}
+== v1 기구학 재생 경로 대조
+[93mJoint 'panda_finger_joint2' is specified as a mimic joint, but its control chain ['panda_finger_joint2' -> 'panda_finger_joint1'] terminates with a joint ['panda_finger_joint1'] that is not a c-space coordinate. Mimic attributes will be ignored.
+[0mtest {"n": 2642, "contact": 191, "finger_contact": 190, "other_contact": 1, "finger_contact_flagged": 0.9789473684210527, "other_contact_flagged": 0.0, "contact_free_still_valid": 0.9538963688290494, "tags_on_flagged": {"obstacle": 299, "ground": 1}}
+ood_test {"n": 2636, "contact": 166, "finger_contact": 159, "other_contact": 7, "finger_contact_flagged": 0.9937106918238994, "other_contact_flagged": 0.0, "contact_free_still_valid": 0.9222672064777327, "tags_on_flagged": {"obstacle": 350}}
+JOB01_OK

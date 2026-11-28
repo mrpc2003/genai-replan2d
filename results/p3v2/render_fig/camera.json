@@ -1,0 +1,9 @@
+{
+  "note": "보고서 그림 1(b)~(d)용 렌더. 07_figure의 기본 카메라(results/p3v2/render)는 벽이 경로를 가려 카메라만 바꿔 다시 렌더했다. 경로·후보 판정은 fig_candidates.json 그대로다.",
+  "host": "milab_3090_dev (RTX 3090), Isaac Sim 5.1.0-rc.19",
+  "cmd": "bash sim/isaac_python.sh sim/p3/isaac_figure.py --cands results/p3v2/fig_candidates.json --out <dir> --methods ddpm-ddim16-K8 twohead rrt --finger 0.0 --eye 2.2 0.1 1.7 --target 0.5 0.05 0.3 --tag _B2",
+  "finger": 0.0,
+  "eye": [2.2, 0.1, 1.7],
+  "target": [0.5, 0.05, 0.3],
+  "crop": [0, 30, 960, 570]
+}

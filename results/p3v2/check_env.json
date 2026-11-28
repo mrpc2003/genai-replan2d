@@ -1,0 +1,191 @@
+{
+ "sphere_pos_max_err_m": 4.440892098500626e-16,
+ "ee_pos_max_err_m": 4.440892098500626e-16,
+ "obstacle_dist_max_err_m": 0.11071001800580815,
+ "obstacle_dist_max_err_m_outside": 6.661338147750939e-16,
+ "lula_collision_agree": 1.0,
+ "self_matrix_seconds": 0.19834605400001237,
+ "self_enabled_pairs": 44,
+ "default_flags": {
+  "nonfinite": false,
+  "joint_limit": false,
+  "obstacle": false,
+  "ground": false,
+  "self": false
+ },
+ "random_flag_rates": {
+  "nonfinite": 0.0,
+  "joint_limit": 0.0,
+  "obstacle": 0.0445,
+  "ground": 0.0975,
+  "self": 0.0635
+ },
+ "check_8paths_ms_cpu": 14.31460930000128,
+ "check_valid_cpu": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "check_tags_cpu": [
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ ],
+ "modes_cpu": [
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other"
+ ],
+ "dense_points_cpu": 211,
+ "check_8paths_ms_cuda": 1.8423884000014823,
+ "check_valid_cuda": [
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "check_tags_cuda": [
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ ],
+ "modes_cuda": [
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other",
+  "other"
+ ],
+ "dense_points_cuda": 211,
+ "ik_pos_err": {
+  "-0.3,0.1": 2.5633867722918424e-07,
+  "-0.3,0.2": 1.1678552980232126e-07,
+  "-0.3,0.3": 7.024574502079162e-07,
+  "0.3,0.1": 3.365445551822832e-07,
+  "0.3,0.2": 7.134442586986811e-07,
+  "0.3,0.3": 2.3709542906757974e-07
+ }
+}

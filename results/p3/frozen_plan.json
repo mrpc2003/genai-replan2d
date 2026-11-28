@@ -1,0 +1,100 @@
+{
+ "created_utc": "2026-11-21T08:17:19.625713+00:00",
+ "code_rev": "f758661",
+ "budgets_ms": [
+  10.0,
+  20.0,
+  100.0
+ ],
+ "budget_mapping": {
+  "10": {
+   "cfg": "ddpm-ddim8-K8",
+   "val_success": 1.0,
+   "val_mean_latency_ms": 5.785327235029803,
+   "runner_up": "ddpm-ddim16-K4"
+  },
+  "20": {
+   "cfg": "ddpm-ddim8-K8",
+   "val_success": 1.0,
+   "val_mean_latency_ms": 5.785327235029803,
+   "runner_up": "ddpm-ddim16-K4"
+  },
+  "100": {
+   "cfg": "ddpm-ddim8-K8",
+   "val_success": 1.0,
+   "val_mean_latency_ms": 5.785327235029803,
+   "runner_up": "ddpm-ddim16-K4"
+  }
+ },
+ "selection_rule": "각 예산에서 3개 학습 시드의 평균 val 기한 내 성공률이 가장 높은 DDPM 구성, 동률이면 평균 지연이 짧은 구성",
+ "test_cfgs": [
+  "ddpm-ddim8-K8",
+  "ddpm-ddpm64-K4",
+  "ddpm-ddim16-K4",
+  "single",
+  "twohead",
+  "rrt"
+ ],
+ "test_repeats": 5,
+ "test_eval_seed": 3011,
+ "val_repeats": 3,
+ "val_eval_seed": 2611,
+ "val_scene_limit": 300,
+ "seeds": [
+  11,
+  29,
+  47
+ ],
+ "bootstrap": {
+  "n_boot": 2000,
+  "seed": 20261121
+ },
+ "bootstrap_rule": "test 장면 단위 복원 추출, 백분위 95%, 모든 방법에 같은 재표집",
+ "rrt": {
+  "max_ms": 1000.0,
+  "max_tries": 8,
+  "config": "/workspace/mart_team2/isaac-sim/exts/isaacsim.robot_motion.motion_generation/path_planner_configs/franka/rrt/franka_planner_config.yaml"
+ },
+ "checkpoints": {
+  "ddpm": {
+   "update": 400000
+  },
+  "single": {
+   "update": 400000
+  },
+  "twohead": {
+   "update": 60000
+  }
+ },
+ "checkpoint_sha256": {
+  "ddpm_s11": "85cda9fe14d773f6db2600c745d89f98f3881384e9a5c3219ed78137192d155d",
+  "ddpm_s29": "c0ed89014b3147b7c0ec5591b2584f7f4c7d27e12fb040a1bfd57b825658027d",
+  "ddpm_s47": "a51b45fea1a7b8953d7a23fbf97b19da65b41beb4f251e5ce73f6566e7241e44",
+  "single_s11": "0533390a5f6e5794a7007e2761d4f311efd8ecf1b04bdb30c1a577f0aa052586",
+  "single_s29": "9c6626affb175f65233b8090be0a96b9f40786e0108c026525feb80b0aca4534",
+  "single_s47": "11dbc2c1afc30b6d203a33d4eb14ae49cc387701eff117ae336f8ab9b87102be",
+  "twohead_s11": "3c8be6c07a769efdbb0b0fbc732388e4f4a5792a6920583406f35675c342180d",
+  "twohead_s29": "45daa4ed2d497af29566488cdf90e5ad9732f04e83dacac3adad4f99ac8d8cad",
+  "twohead_s47": "b806c19963afa5e9dde31d070325adbe542f8ab446bdb7b333b657a7248e567f"
+ },
+ "data_sha256": {
+  "train": "b0fa8ad4ca7bf782fde81274c9f8453bfa405dca5d7740559d51b8a61d08c056",
+  "val": "1d0ca1bf6f55642b023452117e5d776e64b7d7db3437433a788d9326ca93de96",
+  "test": "a9e3f82a91863b4a1fd93a5ab779d20e2ee2df43d344f7f2ac458197d68bb191",
+  "ood_test": "e8524b4e5b843df68d07a7fff5cc9b5e0b91ba5c392f0e678ce6fdc2e4ed8a6b"
+ },
+ "test_splits": [
+  "test",
+  "ood_test"
+ ],
+ "code_sha256": {
+  "env.py": "521bc34ad2da33d8bf5dd4a9109a1511b5b3142128c6912682b815ed80d9abf9",
+  "scenes.py": "0a952502c18f0d14f1a96a5c7d9924223eb1b354935319a37c2b043ac460c83e",
+  "p3data.py": "ff1044e8d07024178fba8e555474708072c59033bde1d1e925d68e979fb6c8d0",
+  "p3eval.py": "11de1d28d1d53fc91406133ff9ae3929eeaf57149ec44e1972714a7b6fc51120",
+  "train_p3.py": "9b199e7c5944bfd2d804250e6752141f426cbee24515f61306cef86a788b4616",
+  "p3_exp.py": "b8785ee8a15e8e7bbf1023506e7fee9d764f995c53a2caf618e5ba72f4f53571"
+ },
+ "device": "cuda:0",
+ "weights": "ema"
+}

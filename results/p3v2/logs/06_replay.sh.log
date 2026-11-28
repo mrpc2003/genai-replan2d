@@ -1,0 +1,124 @@
+finger=0.0
+/content/w/jobs/06_replay.sh: line 8: 23566 Segmentation fault      (core dumped) $PY sim/p3/isaac_replay.py --paths results/p3v2/${sp}_paths.jsonl.gz --data ../data/p3v2/${sp}.npz --out results/p3v2/replay_${tag}${sp}.json --mode $mode --expect-finger "$FO" > ../logs/replay_${tag}${sp}.txt 2>&1
+test kinematic rc=139
+[0mP3_FINGERS [6e-06, 1.2e-05]
+P3_REPLAY {"ddpm-ddim16-K4": {"n": 499, "contact_free": 1.0, "margin_free": 0.9939879759519038, "half_margin_free": 0.9959919839679359, "final_ee_err_mm_median": 0.07803690410932464, "final_ee_err_mm_max": 0.1450609949194584, "reached_2cm": 1.0, "track_err_rad_median": 0.004715222796791485}, "ddpm-ddim16-K8": {"n": 500, "contact_free": 1.0, "margin_free": 0.99, "half_margin_free": 0.996, "final_ee
+/content/w/jobs/06_replay.sh: line 8: 24160 Segmentation fault      (core dumped) $PY sim/p3/isaac_replay.py --paths results/p3v2/${sp}_paths.jsonl.gz --data ../data/p3v2/${sp}.npz --out results/p3v2/replay_${tag}${sp}.json --mode $mode --expect-finger "$FO" > ../logs/replay_${tag}${sp}.txt 2>&1
+ood_test kinematic rc=139
+[0mP3_FINGERS [6e-06, 1.2e-05]
+P3_REPLAY {"ddpm-ddim16-K4": {"n": 496, "contact_free": 0.9979838709677419, "margin_free": 0.9717741935483871, "half_margin_free": 0.9899193548387096, "final_ee_err_mm_median": 0.08014791193691881, "final_ee_err_mm_max": 19.268238693550337, "reached_2cm": 1.0, "track_err_rad_median": 0.004100016924424632}, "ddpm-ddim16-K8": {"n": 498, "contact_free": 0.9979919678714859, "margin_free": 0.9678714859
+/content/w/jobs/06_replay.sh: line 8: 22371 Segmentation fault      (core dumped) $PY sim/p3/isaac_replay.py --paths results/p3v2/${sp}_paths.jsonl.gz --data ../data/p3v2/${sp}.npz --out results/p3v2/replay_${tag}${sp}.json --mode $mode --expect-finger "$FO" > ../logs/replay_${tag}${sp}.txt 2>&1
+test physics rc=139
+[0mP3_FINGERS [6e-06, 1.2e-05]
+P3_REPLAY {"ddpm-ddim16-K4": {"n": 499, "contact_free": 1.0, "margin_free": 0.9899799599198397, "half_margin_free": 0.9959919839679359, "final_ee_err_mm_median": 1.9896082838634799, "final_ee_err_mm_max": 83.87974003229448, "reached_2cm": 0.9879759519038076, "track_err_rad_median": 0.11694962588119506}, "ddpm-ddim16-K8": {"n": 500, "contact_free": 1.0, "margin_free": 0.988, "half_margin_free": 0.9
+/content/w/jobs/06_replay.sh: line 8: 22971 Segmentation fault      (core dumped) $PY sim/p3/isaac_replay.py --paths results/p3v2/${sp}_paths.jsonl.gz --data ../data/p3v2/${sp}.npz --out results/p3v2/replay_${tag}${sp}.json --mode $mode --expect-finger "$FO" > ../logs/replay_${tag}${sp}.txt 2>&1
+ood_test physics rc=139
+[0mP3_FINGERS [6e-06, 1.2e-05]
+P3_REPLAY {"ddpm-ddim16-K4": {"n": 496, "contact_free": 0.9959677419354839, "margin_free": 0.9637096774193549, "half_margin_free": 0.9838709677419355, "final_ee_err_mm_median": 1.908138142472004, "final_ee_err_mm_max": 89.99830965619552, "reached_2cm": 0.9959677419354839, "track_err_rad_median": 0.11810682702827452}, "ddpm-ddim16-K8": {"n": 498, "contact_free": 0.9959839357429718, "margin_free": 0
+# P3 Isaac Sim 재생
+
+test에서 반환된 선택 경로를 장면마다 하나씩(시드·반복은 경로 파일 기준) Isaac Sim 5.1.0에서 실행했다.
+접촉 = Franka 충돌체와 벽 상자의 PhysX 겹침이 한 단계라도 있음. 1 cm·0.5 cm 여유 = 상자를 그만큼 키워 같은 질의.
+물리 = 관절 PD 위치 제어(0.005 rad 간격 명령, 120 Hz). 기구학 = 관절을 명령 자세에 바로 놓기(추종 오차 없음).
+
+## test
+
+| 방법 | 경로 수 | 물리 접촉 없음 | 물리 1 cm 여유 | 물리 2 cm 도달 | 손끝 오차 중앙값(mm) | 추종 오차 최대 중앙값(rad) | 기구학 접촉 없음 | 기구학 1 cm 여유 | 기구학 0.5 cm 여유 |
+|---|---|---|---|---|---|---|---|---|---|
+| ddpm-ddim8-K8 | 500 | 1.000 | 0.986 | 0.990 | 1.98 | 0.117 | 1.000 | 0.996 | 0.996 |
+| ddpm-ddim16-K4 | 499 | 1.000 | 0.990 | 0.988 | 1.99 | 0.117 | 1.000 | 0.994 | 0.996 |
+| ddpm-ddpm64-K4 | 497 | 1.000 | 0.990 | 0.988 | 2.00 | 0.117 | 1.000 | 0.994 | 0.996 |
+| ddpm-ddim16-K8 | 500 | 1.000 | 0.988 | 0.988 | 1.98 | 0.117 | 1.000 | 0.990 | 0.996 |
+| twohead | 496 | 1.000 | 0.992 | 0.990 | 2.00 | 0.117 | 1.000 | 0.994 | 0.996 |
+| single | 84 | 1.000 | 0.976 | 0.964 | 1.79 | 0.117 | 1.000 | 1.000 | 1.000 |
+| rrt | 496 | 0.990 | 0.786 | 0.988 | 1.96 | 0.118 | 0.994 | 0.796 | 0.988 |
+
+선택 경로의 공통 검사기 최소 여유(구간)별 접촉률. 괄호는 경로 수.
+
+| 방법 | 모드 | <2 cm | 2~3 cm | 3~5 cm | >=5 cm |
+|---|---|---|---|---|---|
+| ddpm-ddim8-K8 | 물리 | 0.00 (101) | 0.00 (203) | 0.00 (182) | 0.00 (14) |
+| ddpm-ddim16-K4 | 물리 | 0.00 (81) | 0.00 (201) | 0.00 (201) | 0.00 (16) |
+| ddpm-ddpm64-K4 | 물리 | 0.00 (81) | 0.00 (207) | 0.00 (199) | 0.00 (10) |
+| ddpm-ddim16-K8 | 물리 | 0.00 (99) | 0.00 (219) | 0.00 (168) | 0.00 (14) |
+| twohead | 물리 | 0.00 (59) | 0.00 (180) | 0.00 (240) | 0.00 (17) |
+| single | 물리 | 0.00 (16) | 0.00 (25) | 0.00 (33) | 0.00 (10) |
+| rrt | 물리 | 0.01 (456) | 0.00 (40) | - (0) | - (0) |
+| ddpm-ddim8-K8 | 기구학 | 0.00 (101) | 0.00 (203) | 0.00 (182) | 0.00 (14) |
+| ddpm-ddim16-K4 | 기구학 | 0.00 (81) | 0.00 (201) | 0.00 (201) | 0.00 (16) |
+| ddpm-ddpm64-K4 | 기구학 | 0.00 (81) | 0.00 (207) | 0.00 (199) | 0.00 (10) |
+| ddpm-ddim16-K8 | 기구학 | 0.00 (99) | 0.00 (219) | 0.00 (168) | 0.00 (14) |
+| twohead | 기구학 | 0.00 (59) | 0.00 (180) | 0.00 (240) | 0.00 (17) |
+| single | 기구학 | 0.00 (16) | 0.00 (25) | 0.00 (33) | 0.00 (10) |
+| rrt | 기구학 | 0.01 (456) | 0.00 (40) | - (0) | - (0) |
+
+접촉 경로 중 손가락 링크가 닿은 경로와 손가락·손 링크만 닿은 경로.
+
+| 방법 | 모드 | 접촉 경로 | 손가락 포함 | 손가락·손만 |
+|---|---|---|---|---|
+| ddpm-ddim8-K8 | 물리 | 0 | 0 | 0 |
+| ddpm-ddim16-K4 | 물리 | 0 | 0 | 0 |
+| ddpm-ddpm64-K4 | 물리 | 0 | 0 | 0 |
+| ddpm-ddim16-K8 | 물리 | 0 | 0 | 0 |
+| twohead | 물리 | 0 | 0 | 0 |
+| single | 물리 | 0 | 0 | 0 |
+| rrt | 물리 | 5 | 1 | 1 |
+| ddpm-ddim8-K8 | 기구학 | 0 | 0 | 0 |
+| ddpm-ddim16-K4 | 기구학 | 0 | 0 | 0 |
+| ddpm-ddpm64-K4 | 기구학 | 0 | 0 | 0 |
+| ddpm-ddim16-K8 | 기구학 | 0 | 0 | 0 |
+| twohead | 기구학 | 0 | 0 | 0 |
+| single | 기구학 | 0 | 0 | 0 |
+| rrt | 기구학 | 3 | 0 | 0 |
+
+## ood_test
+
+| 방법 | 경로 수 | 물리 접촉 없음 | 물리 1 cm 여유 | 물리 2 cm 도달 | 손끝 오차 중앙값(mm) | 추종 오차 최대 중앙값(rad) | 기구학 접촉 없음 | 기구학 1 cm 여유 | 기구학 0.5 cm 여유 |
+|---|---|---|---|---|---|---|---|---|---|
+| ddpm-ddim8-K8 | 498 | 0.998 | 0.964 | 0.994 | 1.91 | 0.118 | 0.998 | 0.968 | 0.990 |
+| ddpm-ddim16-K4 | 496 | 0.996 | 0.964 | 0.996 | 1.91 | 0.118 | 0.998 | 0.972 | 0.990 |
+| ddpm-ddpm64-K4 | 491 | 0.996 | 0.955 | 0.994 | 1.91 | 0.118 | 0.998 | 0.969 | 0.990 |
+| ddpm-ddim16-K8 | 498 | 0.996 | 0.964 | 0.996 | 1.91 | 0.118 | 0.998 | 0.968 | 0.990 |
+| twohead | 473 | 0.996 | 0.964 | 0.996 | 1.94 | 0.118 | 0.998 | 0.973 | 0.989 |
+| single | 113 | 0.991 | 0.920 | 0.991 | 1.74 | 0.118 | 0.991 | 0.938 | 0.973 |
+| rrt | 494 | 0.992 | 0.785 | 0.996 | 1.92 | 0.119 | 0.994 | 0.767 | 0.988 |
+
+선택 경로의 공통 검사기 최소 여유(구간)별 접촉률. 괄호는 경로 수.
+
+| 방법 | 모드 | <2 cm | 2~3 cm | 3~5 cm | >=5 cm |
+|---|---|---|---|---|---|
+| ddpm-ddim8-K8 | 물리 | 0.01 (125) | 0.00 (178) | 0.00 (176) | 0.00 (19) |
+| ddpm-ddim16-K4 | 물리 | 0.01 (119) | 0.01 (173) | 0.00 (185) | 0.00 (19) |
+| ddpm-ddpm64-K4 | 물리 | 0.02 (127) | 0.00 (168) | 0.00 (184) | 0.00 (12) |
+| ddpm-ddim16-K8 | 물리 | 0.01 (131) | 0.01 (182) | 0.00 (171) | 0.00 (14) |
+| twohead | 물리 | 0.01 (124) | 0.01 (166) | 0.00 (147) | 0.00 (36) |
+| single | 물리 | 0.03 (31) | 0.00 (29) | 0.00 (34) | 0.00 (19) |
+| rrt | 물리 | 0.01 (456) | 0.00 (37) | 0.00 (1) | - (0) |
+| ddpm-ddim8-K8 | 기구학 | 0.01 (125) | 0.00 (178) | 0.00 (176) | 0.00 (19) |
+| ddpm-ddim16-K4 | 기구학 | 0.01 (119) | 0.00 (173) | 0.00 (185) | 0.00 (19) |
+| ddpm-ddpm64-K4 | 기구학 | 0.01 (127) | 0.00 (168) | 0.00 (184) | 0.00 (12) |
+| ddpm-ddim16-K8 | 기구학 | 0.01 (131) | 0.00 (182) | 0.00 (171) | 0.00 (14) |
+| twohead | 기구학 | 0.01 (124) | 0.00 (166) | 0.00 (147) | 0.00 (36) |
+| single | 기구학 | 0.03 (31) | 0.00 (29) | 0.00 (34) | 0.00 (19) |
+| rrt | 기구학 | 0.01 (456) | 0.00 (37) | 0.00 (1) | - (0) |
+
+접촉 경로 중 손가락 링크가 닿은 경로와 손가락·손 링크만 닿은 경로.
+
+| 방법 | 모드 | 접촉 경로 | 손가락 포함 | 손가락·손만 |
+|---|---|---|---|---|
+| ddpm-ddim8-K8 | 물리 | 1 | 0 | 0 |
+| ddpm-ddim16-K4 | 물리 | 2 | 0 | 1 |
+| ddpm-ddpm64-K4 | 물리 | 2 | 0 | 1 |
+| ddpm-ddim16-K8 | 물리 | 2 | 0 | 1 |
+| twohead | 물리 | 2 | 0 | 1 |
+| single | 물리 | 1 | 0 | 0 |
+| rrt | 물리 | 4 | 0 | 1 |
+| ddpm-ddim8-K8 | 기구학 | 1 | 0 | 0 |
+| ddpm-ddim16-K4 | 기구학 | 1 | 0 | 0 |
+| ddpm-ddpm64-K4 | 기구학 | 1 | 0 | 0 |
+| ddpm-ddim16-K8 | 기구학 | 1 | 0 | 0 |
+| twohead | 기구학 | 1 | 0 | 0 |
+| single | 기구학 | 1 | 0 | 0 |
+| rrt | 기구학 | 3 | 0 | 0 |
+
+JOB06_OK

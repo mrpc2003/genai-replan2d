@@ -1,0 +1,28 @@
+single s47 rc=0
+single s11 rc=0
+single s29 rc=0
+twohead s29 rc=0
+twohead s11 rc=0
+twohead s47 rc=0
+ddpm s11 rc=0
+ddpm s29 rc=0
+ddpm s47 rc=0
+== ddpm s11
+{"update": 400000, "sec": 2879.5, "success": 0.976, "cand_valid": 0.888, "cover_both": 0.35180055401662047, "sel_len_mean": 3.4504959668350828, "success_by_repeat": [0.978, 0.972, 0.978]}
+== ddpm s29
+{"update": 400000, "sec": 2879.8, "success": 0.9806666666666667, "cand_valid": 0.8946666666666667, "cover_both": 0.3638042474607572, "sel_len_mean": 3.451375922200775, "success_by_repeat": [0.982, 0.9
+== ddpm s47
+{"update": 400000, "sec": 2880.5, "success": 0.9780000000000001, "cand_valid": 0.8833333333333334, "cover_both": 0.34349030470914127, "sel_len_mean": 3.433072678784543, "success_by_repeat": [0.982, 0.
+== single s11
+{"update": 400000, "sec": 2313.2, "success": 0.218, "cand_valid": 0.218, "cover_both": 0.0, "sel_len_mean": 3.372483573349256, "success_by_repeat": [0.218]}
+== single s29
+{"update": 400000, "sec": 2313.3, "success": 0.23, "cand_valid": 0.23, "cover_both": 0.0, "sel_len_mean": 3.393463749078142, "success_by_repeat": [0.23]}
+== single s47
+{"update": 400000, "sec": 2313.0, "success": 0.212, "cand_valid": 0.212, "cover_both": 0.0, "sel_len_mean": 3.4064386577161043, "success_by_repeat": [0.212]}
+== twohead s11
+{"update": 400000, "sec": 2315.3, "success": 0.986, "cand_valid": 0.884, "cover_both": 0.8781163434903048, "sel_len_mean": 3.4176303550832814, "success_by_repeat": [0.986]}
+== twohead s29
+{"update": 400000, "sec": 2315.1, "success": 0.98, "cand_valid": 0.882, "cover_both": 0.8781163434903048, "sel_len_mean": 3.4109749190514553, "success_by_repeat": [0.98]}
+== twohead s47
+{"update": 400000, "sec": 2315.5, "success": 0.982, "cand_valid": 0.884, "cover_both": 0.8836565096952909, "sel_len_mean": 3.4235345937148893, "success_by_repeat": [0.982]}
+JOB03_OK

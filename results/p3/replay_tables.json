@@ -1,0 +1,992 @@
+{
+ "splits": {
+  "test": {
+   "rows": [
+    {
+     "cfg": "ddpm-ddim8-K8",
+     "n": 500,
+     "phys": {
+      "n": 500,
+      "contact_free": 0.974,
+      "margin_free": 0.946,
+      "half_margin_free": 0.962,
+      "final_ee_err_mm_median": 1.9271513243283496,
+      "final_ee_err_mm_max": 84.52881426604385,
+      "reached_2cm": 0.988,
+      "track_err_rad_median": 0.11659623422917081
+     },
+     "kin": {
+      "n": 500,
+      "contact_free": 0.97,
+      "margin_free": 0.944,
+      "half_margin_free": 0.958,
+      "final_ee_err_mm_median": 0.07786390168541225,
+      "final_ee_err_mm_max": 0.14511226086071122,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.005243832088272282
+     }
+    },
+    {
+     "cfg": "ddpm-ddim16-K4",
+     "n": 499,
+     "phys": {
+      "n": 499,
+      "contact_free": 0.9899799599198397,
+      "margin_free": 0.969939879759519,
+      "half_margin_free": 0.9799599198396793,
+      "final_ee_err_mm_median": 1.930060180972877,
+      "final_ee_err_mm_max": 81.16586474459329,
+      "reached_2cm": 0.9879759519038076,
+      "track_err_rad_median": 0.11682694567871099
+     },
+     "kin": {
+      "n": 499,
+      "contact_free": 0.9879759519038076,
+      "margin_free": 0.9759519038076152,
+      "half_margin_free": 0.9839679358717435,
+      "final_ee_err_mm_median": 0.07785576975477171,
+      "final_ee_err_mm_max": 0.14510981661490346,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.005147429630768641
+     }
+    },
+    {
+     "cfg": "ddpm-ddpm64-K4",
+     "n": 497,
+     "phys": {
+      "n": 497,
+      "contact_free": 0.9899396378269618,
+      "margin_free": 0.96579476861167,
+      "half_margin_free": 0.9818913480885312,
+      "final_ee_err_mm_median": 1.9557379274091746,
+      "final_ee_err_mm_max": 87.51135219559039,
+      "reached_2cm": 0.9859154929577465,
+      "track_err_rad_median": 0.1169424487838745
+     },
+     "kin": {
+      "n": 497,
+      "contact_free": 0.9919517102615694,
+      "margin_free": 0.9637826961770624,
+      "half_margin_free": 0.9818913480885312,
+      "final_ee_err_mm_median": 0.07786029612493105,
+      "final_ee_err_mm_max": 0.14511308006908596,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.005071520756312786
+     }
+    },
+    {
+     "cfg": "twohead",
+     "n": 498,
+     "phys": {
+      "n": 498,
+      "contact_free": 0.9879518072289156,
+      "margin_free": 0.9738955823293173,
+      "half_margin_free": 0.9779116465863453,
+      "final_ee_err_mm_median": 1.9509645538584355,
+      "final_ee_err_mm_max": 75.7228914289421,
+      "reached_2cm": 0.9879518072289156,
+      "track_err_rad_median": 0.11693461608123779
+     },
+     "kin": {
+      "n": 498,
+      "contact_free": 0.9879518072289156,
+      "margin_free": 0.9759036144578314,
+      "half_margin_free": 0.9799196787148594,
+      "final_ee_err_mm_median": 0.07780708754096048,
+      "final_ee_err_mm_max": 0.14506099630164404,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.004835887270031092
+     }
+    },
+    {
+     "cfg": "single",
+     "n": 152,
+     "phys": {
+      "n": 152,
+      "contact_free": 0.6907894736842105,
+      "margin_free": 0.618421052631579,
+      "half_margin_free": 0.6644736842105263,
+      "final_ee_err_mm_median": 1.9570178988813203,
+      "final_ee_err_mm_max": 427.0817716043422,
+      "reached_2cm": 0.9342105263157895,
+      "track_err_rad_median": 0.11874491838744972
+     },
+     "kin": {
+      "n": 152,
+      "contact_free": 0.7171052631578947,
+      "margin_free": 0.6381578947368421,
+      "half_margin_free": 0.6710526315789473,
+      "final_ee_err_mm_median": 0.0723109391707499,
+      "final_ee_err_mm_max": 0.12234880388257899,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.006979073042388262
+     }
+    },
+    {
+     "cfg": "rrt",
+     "n": 496,
+     "phys": {
+      "n": 496,
+      "contact_free": 0.717741935483871,
+      "margin_free": 0.4112903225806452,
+      "half_margin_free": 0.6149193548387096,
+      "final_ee_err_mm_median": 2.0017072258718933,
+      "final_ee_err_mm_max": 472.1240917034214,
+      "reached_2cm": 0.9778225806451613,
+      "track_err_rad_median": 0.1317018331350473
+     },
+     "kin": {
+      "n": 496,
+      "contact_free": 0.7641129032258065,
+      "margin_free": 0.4838709677419355,
+      "half_margin_free": 0.6875,
+      "final_ee_err_mm_median": 0.07782019971145406,
+      "final_ee_err_mm_max": 0.14511308006908596,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.008678710201165007
+     }
+    }
+   ],
+   "by_clear": {
+    "물리|ddpm-ddim8-K8": [
+     {
+      "bin": "<2 cm",
+      "n": 37,
+      "contact_rate": 0.13513513513513514
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 78,
+      "contact_rate": 0.05128205128205128
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 90,
+      "contact_rate": 0.044444444444444446
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 295,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|ddpm-ddim16-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 40,
+      "contact_rate": 0.075
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 74,
+      "contact_rate": 0.013513513513513514
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 89,
+      "contact_rate": 0.011235955056179775
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 296,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|ddpm-ddpm64-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 45,
+      "contact_rate": 0.044444444444444446
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 87,
+      "contact_rate": 0.022988505747126436
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 82,
+      "contact_rate": 0.012195121951219513
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 283,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|twohead": [
+     {
+      "bin": "<2 cm",
+      "n": 32,
+      "contact_rate": 0.125
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 77,
+      "contact_rate": 0.025974025974025976
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 100,
+      "contact_rate": 0.0
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 289,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|single": [
+     {
+      "bin": "<2 cm",
+      "n": 25,
+      "contact_rate": 0.8
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 38,
+      "contact_rate": 0.42105263157894735
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 52,
+      "contact_rate": 0.21153846153846154
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 37,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|rrt": [
+     {
+      "bin": "<2 cm",
+      "n": 448,
+      "contact_rate": 0.29017857142857145
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 46,
+      "contact_rate": 0.1956521739130435
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 2,
+      "contact_rate": 0.5
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 0,
+      "contact_rate": null
+     }
+    ],
+    "기구학|ddpm-ddim8-K8": [
+     {
+      "bin": "<2 cm",
+      "n": 37,
+      "contact_rate": 0.13513513513513514
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 78,
+      "contact_rate": 0.05128205128205128
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 90,
+      "contact_rate": 0.06666666666666667
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 295,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|ddpm-ddim16-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 40,
+      "contact_rate": 0.075
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 74,
+      "contact_rate": 0.013513513513513514
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 89,
+      "contact_rate": 0.02247191011235955
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 296,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|ddpm-ddpm64-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 45,
+      "contact_rate": 0.022222222222222223
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 87,
+      "contact_rate": 0.022988505747126436
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 82,
+      "contact_rate": 0.012195121951219513
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 283,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|twohead": [
+     {
+      "bin": "<2 cm",
+      "n": 32,
+      "contact_rate": 0.125
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 77,
+      "contact_rate": 0.025974025974025976
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 100,
+      "contact_rate": 0.0
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 289,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|single": [
+     {
+      "bin": "<2 cm",
+      "n": 25,
+      "contact_rate": 0.68
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 38,
+      "contact_rate": 0.42105263157894735
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 52,
+      "contact_rate": 0.19230769230769232
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 37,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|rrt": [
+     {
+      "bin": "<2 cm",
+      "n": 448,
+      "contact_rate": 0.23883928571428573
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 46,
+      "contact_rate": 0.1956521739130435
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 2,
+      "contact_rate": 0.5
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 0,
+      "contact_rate": null
+     }
+    ]
+   },
+   "finger": {
+    "물리|ddpm-ddim8-K8": {
+     "hits": 13,
+     "any_finger": 13,
+     "finger_only": 13
+    },
+    "물리|ddpm-ddim16-K4": {
+     "hits": 5,
+     "any_finger": 5,
+     "finger_only": 4
+    },
+    "물리|ddpm-ddpm64-K4": {
+     "hits": 5,
+     "any_finger": 5,
+     "finger_only": 5
+    },
+    "물리|twohead": {
+     "hits": 6,
+     "any_finger": 6,
+     "finger_only": 6
+    },
+    "물리|single": {
+     "hits": 47,
+     "any_finger": 46,
+     "finger_only": 44
+    },
+    "물리|rrt": {
+     "hits": 140,
+     "any_finger": 138,
+     "finger_only": 136
+    },
+    "기구학|ddpm-ddim8-K8": {
+     "hits": 15,
+     "any_finger": 15,
+     "finger_only": 15
+    },
+    "기구학|ddpm-ddim16-K4": {
+     "hits": 6,
+     "any_finger": 6,
+     "finger_only": 6
+    },
+    "기구학|ddpm-ddpm64-K4": {
+     "hits": 4,
+     "any_finger": 4,
+     "finger_only": 4
+    },
+    "기구학|twohead": {
+     "hits": 6,
+     "any_finger": 6,
+     "finger_only": 6
+    },
+    "기구학|single": {
+     "hits": 43,
+     "any_finger": 43,
+     "finger_only": 43
+    },
+    "기구학|rrt": {
+     "hits": 117,
+     "any_finger": 116,
+     "finger_only": 116
+    }
+   },
+   "meta": {
+    "physics": {
+     "isaac_sim": "5.1.0-rc.19+release.26219.9c81211b.gl",
+     "mode": "physics",
+     "margin": 0.01,
+     "step_rad": 0.005,
+     "physics_dt": 0.008333333333333333,
+     "seconds": 2450.7
+    },
+    "kinematic": {
+     "isaac_sim": "5.1.0-rc.19+release.26219.9c81211b.gl",
+     "mode": "kinematic",
+     "margin": 0.01,
+     "step_rad": 0.005,
+     "physics_dt": 0.008333333333333333,
+     "seconds": 2186.4
+    }
+   }
+  },
+  "ood_test": {
+   "rows": [
+    {
+     "cfg": "ddpm-ddim8-K8",
+     "n": 500,
+     "phys": {
+      "n": 500,
+      "contact_free": 0.952,
+      "margin_free": 0.898,
+      "half_margin_free": 0.934,
+      "final_ee_err_mm_median": 1.8853290380007672,
+      "final_ee_err_mm_max": 87.01684590238807,
+      "reached_2cm": 0.99,
+      "track_err_rad_median": 0.11812094254608158
+     },
+     "kin": {
+      "n": 500,
+      "contact_free": 0.956,
+      "margin_free": 0.902,
+      "half_margin_free": 0.934,
+      "final_ee_err_mm_median": 0.08011436680925733,
+      "final_ee_err_mm_max": 19.249723398245333,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.004789179991864123
+     }
+    },
+    {
+     "cfg": "ddpm-ddim16-K4",
+     "n": 499,
+     "phys": {
+      "n": 499,
+      "contact_free": 0.9659318637274549,
+      "margin_free": 0.9078156312625251,
+      "half_margin_free": 0.9398797595190381,
+      "final_ee_err_mm_median": 1.8976074259932396,
+      "final_ee_err_mm_max": 146.49310424288578,
+      "reached_2cm": 0.9899799599198397,
+      "track_err_rad_median": 0.11822961123657239
+     },
+     "kin": {
+      "n": 499,
+      "contact_free": 0.9719438877755511,
+      "margin_free": 0.9198396793587175,
+      "half_margin_free": 0.9478957915831663,
+      "final_ee_err_mm_median": 0.08010885609256972,
+      "final_ee_err_mm_max": 19.267794383162432,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.00454285245513919
+     }
+    },
+    {
+     "cfg": "ddpm-ddpm64-K4",
+     "n": 496,
+     "phys": {
+      "n": 496,
+      "contact_free": 0.9798387096774194,
+      "margin_free": 0.9334677419354839,
+      "half_margin_free": 0.9616935483870968,
+      "final_ee_err_mm_median": 1.9021464531650363,
+      "final_ee_err_mm_max": 66.46752132884289,
+      "reached_2cm": 0.9919354838709677,
+      "track_err_rad_median": 0.11779647982986019
+     },
+     "kin": {
+      "n": 496,
+      "contact_free": 0.9818548387096774,
+      "margin_free": 0.9395161290322581,
+      "half_margin_free": 0.9717741935483871,
+      "final_ee_err_mm_median": 0.0801955139092457,
+      "final_ee_err_mm_max": 19.26770459022542,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.004809017868041943
+     }
+    },
+    {
+     "cfg": "twohead",
+     "n": 488,
+     "phys": {
+      "n": 488,
+      "contact_free": 0.9549180327868853,
+      "margin_free": 0.8934426229508197,
+      "half_margin_free": 0.930327868852459,
+      "final_ee_err_mm_median": 1.9506571631633576,
+      "final_ee_err_mm_max": 215.46532341795657,
+      "reached_2cm": 0.9897540983606558,
+      "track_err_rad_median": 0.11851426524328013
+     },
+     "kin": {
+      "n": 488,
+      "contact_free": 0.9549180327868853,
+      "margin_free": 0.8995901639344263,
+      "half_margin_free": 0.9282786885245902,
+      "final_ee_err_mm_median": 0.08014723709440612,
+      "final_ee_err_mm_max": 19.26807825677496,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.004675768246078571
+     }
+    },
+    {
+     "cfg": "single",
+     "n": 159,
+     "phys": {
+      "n": 159,
+      "contact_free": 0.8364779874213837,
+      "margin_free": 0.6729559748427673,
+      "half_margin_free": 0.7735849056603774,
+      "final_ee_err_mm_median": 1.9698043642084837,
+      "final_ee_err_mm_max": 428.80873960851835,
+      "reached_2cm": 0.9685534591194969,
+      "track_err_rad_median": 0.12246095104217525
+     },
+     "kin": {
+      "n": 159,
+      "contact_free": 0.8679245283018868,
+      "margin_free": 0.6729559748427673,
+      "half_margin_free": 0.8050314465408805,
+      "final_ee_err_mm_median": 0.07940973525300768,
+      "final_ee_err_mm_max": 0.13835578848409544,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.0063481924004988866
+     }
+    },
+    {
+     "cfg": "rrt",
+     "n": 494,
+     "phys": {
+      "n": 494,
+      "contact_free": 0.7854251012145749,
+      "margin_free": 0.47368421052631576,
+      "half_margin_free": 0.6963562753036437,
+      "final_ee_err_mm_median": 1.937268815037053,
+      "final_ee_err_mm_max": 522.9451195499007,
+      "reached_2cm": 0.9838056680161943,
+      "track_err_rad_median": 0.12945510069671673
+     },
+     "kin": {
+      "n": 494,
+      "contact_free": 0.8421052631578947,
+      "margin_free": 0.5040485829959515,
+      "half_margin_free": 0.7732793522267206,
+      "final_ee_err_mm_median": 0.07987866092123974,
+      "final_ee_err_mm_max": 0.15026648755005464,
+      "reached_2cm": 1.0,
+      "track_err_rad_median": 0.008924882618583041
+     }
+    }
+   ],
+   "by_clear": {
+    "물리|ddpm-ddim8-K8": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.10344827586206896
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 94,
+      "contact_rate": 0.11702127659574468
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 144,
+      "contact_rate": 0.027777777777777776
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 175,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|ddpm-ddim16-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.08045977011494253
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 103,
+      "contact_rate": 0.05825242718446602
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 141,
+      "contact_rate": 0.028368794326241134
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 168,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|ddpm-ddpm64-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.06896551724137931
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 112,
+      "contact_rate": 0.008928571428571428
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 125,
+      "contact_rate": 0.024
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 172,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|twohead": [
+     {
+      "bin": "<2 cm",
+      "n": 92,
+      "contact_rate": 0.09782608695652174
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 133,
+      "contact_rate": 0.06766917293233082
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 111,
+      "contact_rate": 0.036036036036036036
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 152,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|single": [
+     {
+      "bin": "<2 cm",
+      "n": 29,
+      "contact_rate": 0.3793103448275862
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 30,
+      "contact_rate": 0.4
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 66,
+      "contact_rate": 0.045454545454545456
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 34,
+      "contact_rate": 0.0
+     }
+    ],
+    "물리|rrt": [
+     {
+      "bin": "<2 cm",
+      "n": 461,
+      "contact_rate": 0.22125813449023862
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 33,
+      "contact_rate": 0.12121212121212122
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 0,
+      "contact_rate": null
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 0,
+      "contact_rate": null
+     }
+    ],
+    "기구학|ddpm-ddim8-K8": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.10344827586206896
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 94,
+      "contact_rate": 0.09574468085106383
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 144,
+      "contact_rate": 0.027777777777777776
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 175,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|ddpm-ddim16-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.06896551724137931
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 103,
+      "contact_rate": 0.04854368932038835
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 141,
+      "contact_rate": 0.02127659574468085
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 168,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|ddpm-ddpm64-K4": [
+     {
+      "bin": "<2 cm",
+      "n": 87,
+      "contact_rate": 0.05747126436781609
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 112,
+      "contact_rate": 0.008928571428571428
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 125,
+      "contact_rate": 0.024
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 172,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|twohead": [
+     {
+      "bin": "<2 cm",
+      "n": 92,
+      "contact_rate": 0.09782608695652174
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 133,
+      "contact_rate": 0.06766917293233082
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 111,
+      "contact_rate": 0.036036036036036036
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 152,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|single": [
+     {
+      "bin": "<2 cm",
+      "n": 29,
+      "contact_rate": 0.3793103448275862
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 30,
+      "contact_rate": 0.3333333333333333
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 66,
+      "contact_rate": 0.0
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 34,
+      "contact_rate": 0.0
+     }
+    ],
+    "기구학|rrt": [
+     {
+      "bin": "<2 cm",
+      "n": 461,
+      "contact_rate": 0.16052060737527116
+     },
+     {
+      "bin": "2~3 cm",
+      "n": 33,
+      "contact_rate": 0.12121212121212122
+     },
+     {
+      "bin": "3~5 cm",
+      "n": 0,
+      "contact_rate": null
+     },
+     {
+      "bin": ">=5 cm",
+      "n": 0,
+      "contact_rate": null
+     }
+    ]
+   },
+   "finger": {
+    "물리|ddpm-ddim8-K8": {
+     "hits": 24,
+     "any_finger": 22,
+     "finger_only": 23
+    },
+    "물리|ddpm-ddim16-K4": {
+     "hits": 17,
+     "any_finger": 15,
+     "finger_only": 16
+    },
+    "물리|ddpm-ddpm64-K4": {
+     "hits": 10,
+     "any_finger": 8,
+     "finger_only": 9
+    },
+    "물리|twohead": {
+     "hits": 22,
+     "any_finger": 20,
+     "finger_only": 21
+    },
+    "물리|single": {
+     "hits": 26,
+     "any_finger": 25,
+     "finger_only": 25
+    },
+    "물리|rrt": {
+     "hits": 106,
+     "any_finger": 101,
+     "finger_only": 103
+    },
+    "기구학|ddpm-ddim8-K8": {
+     "hits": 22,
+     "any_finger": 21,
+     "finger_only": 21
+    },
+    "기구학|ddpm-ddim16-K4": {
+     "hits": 14,
+     "any_finger": 13,
+     "finger_only": 13
+    },
+    "기구학|ddpm-ddpm64-K4": {
+     "hits": 9,
+     "any_finger": 8,
+     "finger_only": 8
+    },
+    "기구학|twohead": {
+     "hits": 22,
+     "any_finger": 21,
+     "finger_only": 21
+    },
+    "기구학|single": {
+     "hits": 21,
+     "any_finger": 21,
+     "finger_only": 21
+    },
+    "기구학|rrt": {
+     "hits": 78,
+     "any_finger": 75,
+     "finger_only": 75
+    }
+   },
+   "meta": {
+    "physics": {
+     "isaac_sim": "5.1.0-rc.19+release.26219.9c81211b.gl",
+     "mode": "physics",
+     "margin": 0.01,
+     "step_rad": 0.005,
+     "physics_dt": 0.008333333333333333,
+     "seconds": 2755.1
+    },
+    "kinematic": {
+     "isaac_sim": "5.1.0-rc.19+release.26219.9c81211b.gl",
+     "mode": "kinematic",
+     "margin": 0.01,
+     "step_rad": 0.005,
+     "physics_dt": 0.008333333333333333,
+     "seconds": 2412.6
+    }
+   }
+  }
+ }
+}

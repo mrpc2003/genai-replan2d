@@ -1,0 +1,23 @@
+{
+ "val": {
+  "n_old": 500,
+  "n_new": 500,
+  "shared": 432,
+  "sha_old": "1d0ca1bf6f55642b023452117e5d776e64b7d7db3437433a788d9326ca93de96",
+  "sha_new": "03057ac14acf2d876cfef65814f51854648ec031882ad7df79a19e76224a6bf7"
+ },
+ "test": {
+  "n_old": 500,
+  "n_new": 500,
+  "shared": 428,
+  "sha_old": "a9e3f82a91863b4a1fd93a5ab779d20e2ee2df43d344f7f2ac458197d68bb191",
+  "sha_new": "0b6048e773db1c296ef4202fd6a4ac9ec1a840d33939628263dd07581bc25a66"
+ },
+ "ood_test": {
+  "n_old": 500,
+  "n_new": 500,
+  "shared": 484,
+  "sha_old": "e8524b4e5b843df68d07a7fff5cc9b5e0b91ba5c392f0e678ce6fdc2e4ed8a6b",
+  "sha_new": "426871e43da184ec031157130322abbe2a7e4d5c59a2321ba6ca27160cab3d33"
+ }
+}

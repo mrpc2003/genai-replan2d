@@ -1,0 +1,25 @@
+{
+ "n_candidates": 3600,
+ "mismatch": [],
+ "eval_seed": 3011,
+ "repeats": 5,
+ "seeds": [
+  11,
+  29,
+  47
+ ],
+ "pick": [
+  [
+   "both",
+   20
+  ],
+  [
+   "up_only",
+   5
+  ],
+  [
+   "down_only",
+   5
+  ]
+ ]
+}

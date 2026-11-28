@@ -1,0 +1,13 @@
+{
+ "main_cfg": "ddpm-ddim16-K8",
+ "rule": "strict",
+ "n_match": 5,
+ "matches": [
+  "ood_test_00040",
+  "ood_test_00055",
+  "ood_test_00330",
+  "ood_test_00484",
+  "ood_test_00485"
+ ],
+ "scene": "ood_test_00040"
+}

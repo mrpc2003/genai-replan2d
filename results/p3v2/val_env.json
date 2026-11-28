@@ -1,0 +1,33 @@
+{
+ "before": {
+  "gpus": [
+   "0, 679 MiB, 4 %"
+  ],
+  "compute_apps": [
+   "16579, 670 MiB"
+  ],
+  "loadavg": [
+   "8.41",
+   "7.40",
+   "10.29"
+  ]
+ },
+ "code_rev": null,
+ "started_utc": "2026-11-27T05:28:17.609679+00:00",
+ "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "after": {
+  "gpus": [
+   "0, 6639 MiB, 0 %"
+  ],
+  "compute_apps": [
+   "16579, 6630 MiB"
+  ],
+  "loadavg": [
+   "1.12",
+   "2.68",
+   "6.97"
+  ]
+ },
+ "n_records": 38700,
+ "seconds": 414.55087747000016
+}

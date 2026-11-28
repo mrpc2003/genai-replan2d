@@ -1,0 +1,46 @@
+{
+ "s1_p1": "로봇이 따라가던 경로가 새 장애물에 막히면 현재 위치에서 목표까지 경로를 다시 잡아야 한다. 이번 과제에서는 공개 모델 없이 Conditional Diffusion을 처음부터 학습해 이미지 대신 경로 좌표를 생성하도록 했다. 추론 때는 현재 상태·목표·장애물을 조건으로 후보 $K$개를 만든 뒤 공통 collision checker를 통과하는 최단 경로를 time budget 안에 반환한다. 기존 경로는 입력에 넣지 않고 장애물 변화 직후 새 경로를 처음부터 구하는 single-shot replanning만 평가했다.",
+ "s1_p2": "실험에서는 세 가지를 확인하려 했다. 다중 후보 regression 모델 대비 Diffusion이 실제로 더 나은지, 같은 compute budget에서 denoising step 수 $S$와 후보 수 $K$ 중 어디에 비용을 쓰는 편이 유리한지, 학습 때 보지 못한 Out-of-Distribution(OOD) 장애물 크기에서도 성능이 유지되는지다. 한 변이 1인 2D point robot과 Isaac Sim 5.1.0의 7-DoF Franka 로봇 팔에서 시작·목표 사이 직육면체 벽에 joint-space 직선 경로가 막힌 문제를 풀었다.",
+ "s2_p1": "비교 대상은 탐색 기반 planner, regression 모델, Diffusion 세 부류다. 탐색 기반 기준선으로는 2D geometric planner와 Isaac Sim의 Lula RRT(기본 Franka 설정, path smoothing 없음, CPU single-thread)를 썼다. Single MLP는 조건 $c$에서 경로를 MSE로 회귀하기 때문에 이론적 최적해가 E[$z_0$ | $c$]가 된다. 그래서 같은 조건에 두 우회 방향의 demonstration이 공존하면 두 경로의 평균을 내다가 장애물을 관통하는 mode averaging 문제가 생긴다. 이를 피하려고 Two-head MLP는 direction label로 두 output head를 따로 학습시켜 우회 후보 둘을 출력하게 했다.",
+ "s2_p2": "기존 연구 중 Diffuser[4]는 trajectory planning에, Diffusion Policy[5]는 action generation에, Motion Planning Diffusion[6]은 평면·7-DoF arm의 장애물 회피 motion planning에 Diffusion을 적용했다. 다만 reverse diffusion step마다 신경망을 호출해야 해 짧은 time budget에서는 계산 비용이 크다. 이번 과제에서는 새 알고리즘을 제안하기보다 통제된 조건에서 multi-candidate regression 대비 Diffusion의 이득과 계산 비용을 정량적으로 비교했다.",
+ "s3_p1": "학습에는 DDPM[1] noise prediction loss를 썼다. 경로 16개 waypoint 중 내부 14점을 $z_0$로 두고 노이즈를 더한 뒤 조건 $c$와 diffusion timestep $t$로 노이즈를 예측한다. 양 끝점과 조건에는 노이즈를 넣지 않았으며 손실은 다음과 같다.",
+ "s3_p2": "여기서 $\\bar{\\alpha}_t$는 $1-\\beta_s$의 누적곱이고 noise schedule은 cosine[3], diffusion step은 $T=64$다. 조건 $c$는 2D 8차원(위치·목표·장애물), 로봇 팔 19차원(시작·목표 관절·벽)이며, 2D와 로봇 팔 관절·경로(28차원, 98차원)는 [-1, 1]로 normalize하고 벽 좌표는 workspace 기준으로 scaling했다. 모델은 비교군과 같은 3-layer SiLU MLP(hidden dim 2D 256, 로봇 팔 512)에 $t$의 32차원 sinusoidal embedding을 붙였고, AdamW(3e-4)·EMA 0.999로 40만 step(seed 3개, 2D 2,000·로봇 팔 40,000장면) 학습했다. 추론은 DDPM 64 또는 deterministic DDIM[2] 8·16·32 step($S$)이다.",
+ "s3_p3": "모든 방법은 후보 생성, collision check, 최단 유효 경로 선택으로 이어지는 동일한 planning 함수를 쓴다. 유효 경로를 찾고 latency가 budget(2D 5·20·100 ms, 로봇 팔 10·20·100 ms) 이하일 때만 성공으로 판정했다(RRT만 최대 8회·1000 ms 재시도). Latency는 warm-up 5회를 버린 뒤 GPU synchronization 후 함수 시작부터 선택까지 쟀다. 학습 모델은 RTX PRO 6000 Blackwell GPU 1장, planner와 RRT는 같은 CPU에서 돌렸다. 성공률은 seed 3 × repeat 5 평균이며 95% 신뢰구간(CI)은 반올림 전 값 기준 paired bootstrap 2,000회로 계산했다. OOD는 2D 장애물 폭 0.26~0.34(ID 0.12~0.22), 로봇 팔 벽 두께 0.14~0.22 m(ID 0.04~0.14 m) 구간이다. $S$·$K$·checkpoint는 val 결과로만 freeze해 test를 1회 실행했고 로봇 팔 수치는 collision model 수정 뒤 다시 측정했다(4.1절).",
+ "s3_ai": "구현과 검증 과정에서는 AI도 활용했다. 문제 정의·연구 질문·baseline 선정과 실험 확장(로봇 팔, OOD, 재실험) 채택 여부는 직접 결정했고, val 기준 freeze·SHA-256 검증, GPU synchronization 계측, exact rational 검증기 대조, 손가락 collision sphere 보강 등 AI가 제안한 실행·검증 절차는 검토 후 적용했다. AI는 명세 기반 코드 구현, 반복 실행, 보고서 조판과 수치 대조에 주로 썼다. 작성한 코드와 제안은 수작업 12장면·boundary case 16건을 확인하는 exact rational 검증기와 Lula 대조, Isaac Sim physics replay로 교차 검증해 손가락 collision 누락을 찾아 고쳤다(세부는 저장소 참조).",
+ "s4_multi": "표 1의 test를 보면 먼저 다중 후보 생성의 효과가 뚜렷하다. 양방향 장면에서 Single MLP는 2D 0.0%, 로봇 팔 2.3%였다. 2D에서 Diffusion은 Two-head MLP보다 ID +7.0%p [4.0, 10.3], OOD +27.3%p [22.7, 31.8] 높았고 한쪽만 열린 OOD 장면에서도 91.6~92.4% 대 48.0~54.7%로 앞섰다. 후보 수를 $K=2$로 맞춘 2D test에서도 DDPM 64 step(ID 95.2%, OOD 87.0%)과 DDIM 16 step(93.7%, 83.6%)이 모두 우세했다. 다만 2D에서는 Geometric Planner가 더 정확하고 빨랐다(OOD −6.4%p [−8.7, −4.2]). 반면 로봇 팔은 격차가 ID +1.2%p [0.7, 1.9], OOD +4.2%p [3.0, 5.6]로 작고 Two-head MLP도 20 ms 성공률이 높으며 latency가 절반이었다.",
+ "s4_sk": "계산 비용 면에서는 같은 sampler 안에서 denoising step 수 $S$보다 후보 수 $K$를 늘리는 편이 유리했다. GPU batch 병렬 생성이라 추가 latency가 작고, 개별 valid rate가 비슷해도 하나만 통과하면 되기 때문이다. 2D val에서 $K$를 1→4로 늘리면 DDIM 16 step은 85.7%→99.3%(3.2→3.9 ms), DDPM 64 step은 87.5%→99.6%(+0.6 ms)였고, $K=4$ DDIM에서 $S$를 8→32로 늘리면 98.7%→99.5%에 latency가 4.0 ms 증가했다. DDIM 8 step과 DDPM 64 step은 sampler가 달라 $S$만의 효과로 보지 않았다. test에서도 $K$를 2→4로 늘리면 OOD가 DDIM 83.6%→92.8%, DDPM 87.0%→93.6%로 올랐고, 로봇 팔 10 ms budget에서도 DDIM 8 step $K=8$이 6.1 ms에 ID 100.0%, OOD 99.8%였다. 64 step reverse diffusion의 clean path 추정치 $\\hat{z}_0$를 추적하면(그림 1(a)) 우회 방향은 중앙값 7~8번째, 충돌 해소는 46~50번째 step에 결정됐다. 탈락 후보의 73~91%도 inflated obstacle 경계를 0.005(workspace 한 변 = 1) 이내로 스친 shallow violation이었다.",
+ "s4_robot": "로봇 팔은 경로 품질과 Isaac Sim physics replay 결과도 확인했다. Lula RRT는 latency 중앙값이 22.0 ms라 20 ms budget에서 ID 26.4%, OOD 23.6%로 떨어졌다. ID test 공통 성공 장면의 Diffusion 경로 joint-space 길이는 smoothing 없는 RRT의 0.62배(중앙 비율), obstacle clearance 중앙값은 2.7 cm 대 1.5 cm였다(그림 2). 선택 경로(seed 11, 첫 repeat)를 physics 모드(joint position control)로 재생하면(Diffusion 998개: ID 500·OOD 498, RRT 990개: ID 496·OOD 494) 목표 2 cm 이내 도달은 둘 다 99.2%, contact-free는 99.8% 대 99.1%, 동시 만족은 99.0% 대 98.3%였다. 1 cm margin 벽 기준 contact-free 비율은 97.6% 대 78.6%로 clearance 차이와 일치했다.",
+ "s41_lead": "val·physics replay 결과를 보고 설정을 보완한 다섯 사례는 표 2에 정리했다. 앞의 네 가지는 test 전에 반영했고, 다섯 번째는 test 뒤 replay에서 접촉이 나와 데이터 생성·학습·val·test·replay를 다시 수행했다. 새 test set은 같은 규칙·seed로 만들어 ID 500장면 중 428개, OOD 500장면 중 484개가 같으며 첫 test는 collision model 보완 결정에만 썼다.",
+ "tab3_rows": [
+  [
+   "파일럿 5천 step val 34.3%, 2만 step 33.7%(EMA 전 관통 45%)",
+   "EMA 20만 step 86.7%·관통 0.5% 확인, 본 학습 40만 step"
+  ],
+  [
+   "파일럿 cosine decay 20만 step 72.7%(고정 lr 86.7%)",
+   "고정 lr과 EMA 0.999 사용"
+  ],
+  [
+   "본 학습 Two-head MLP val 4만 step 95.9%, 40만 step 80.0%",
+   "모델별 val 최고 checkpoint 선택"
+  ],
+  [
+   "로봇 팔 50 ms 이상 모두 통과, val 99.6% 이상",
+   "budget 10·20·100 ms, OOD test 500장면 추가"
+  ],
+  [
+   "test 뒤 replay 접촉 3.7%, 그중 97%가 손가락",
+   "손가락당 sphere 4개(총 8개), contact-free 96.3%→99.8%"
+  ]
+ ],
+ "s42_theory": "이번 실험으로 2절의 mode averaging 현상을 확인했다. 학습 8장면(양방향 4, 단방향 4)만 과적합시켜도 Two-head MLP가 100.0%를 맞히는 동안 Single MLP는 50.0%에 머물렀다. Diffusion 역시 각 step의 noise prediction 최적해는 조건부 평균 E[$\\varepsilon$ | $z_t, t, c$]이지만, 서로 다른 초기 노이즈의 reverse diffusion이 각기 다른 우회 모드로 수렴해 평균 붕괴를 피한다. 방향은 초반 step에 정해지고 경계 정밀도는 작은 $t$에서 나와, 학습(EMA 2만→20만 step)에 따라 $t=1$ loss(0.278→0.130)와 관통률(40%→0.5%)이 줄었다.",
+ "s42_limits": "다만 실험 구성상의 한계도 남아 있다. 단일 장애물 환경이라 rule-based 생성기가 두 대표 우회 방향의 demonstration만 만들어 주었는데, 이는 두 갈래 출력으로 방향을 나누는 Two-head MLP에 특히 유리한 조건이었다. 또한 direction label 없이도 다중 모드를 학습하는 Conditional VAE baseline과는 비교하지 못했다. 로봇 팔에서 잰 1 cm clearance 역시 링크를 sphere로 근사한 기준이며, physics replay에서 RRT 경로의 21%가 1 cm 확장 벽에 걸린 원인이 sphere 근사 오차 때문인지 확장된 벽 모서리 때문인지까지는 구분해 검증하지 않았다.",
+ "s42_conclusion": "정리하면 Conditional Diffusion은 Two-head MLP보다 성공률이 높았고 2D OOD(+27.3%p)와 $K=2$에서도 앞섰다. 반면 2D는 Geometric Planner가 더 정확하고 빨랐고, 로봇 팔은 Two-head MLP가 절반의 latency로 근접했다. 20 ms budget에서는 Diffusion이 RRT를 크게 앞섰고 손가락 누락 사례로 collision model 정확도의 중요성도 확인했다.",
+ "tab1_title": "방법별 test 성공률과 latency 중앙값",
+ "tab1_desc": "주: 100 ms budget 기준 성공률('ID 5 ms'·'ID 20 ms' 열은 단축 budget 기준), Diffusion은 2D DDPM 64 step *K*=4(5 ms는 DDIM 16 step *K*=4·3.9 ms)·로봇 팔 DDIM 16 step *K*=8, 굵은 글씨는 열별 최선값",
+ "fig1_title": "2D point robot의 reverse diffusion 과정과 추론 비용",
+ "fig1_desc": "(a) 64 step DDPM reverse diffusion 중 단계별 clean path 추정치 $\\hat{z}_0$(점선: 로봇 반경만큼 키운 장애물 경계). (b) val에서 sampler·*S*·*K*(1·2·4)별 latency 중앙값과 성공률.",
+ "fig2_title": "로봇 팔 OOD 한 장면의 방법별 end-effector 궤적",
+ "fig2_desc": "Isaac Sim 렌더(칸 제목의 유효 수: collision check 통과 후보 수)",
+ "tab2_title": "중간 점검에서 발견한 문제와 개선 사항"
+}

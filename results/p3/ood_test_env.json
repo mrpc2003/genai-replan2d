@@ -1,0 +1,44 @@
+{
+ "split": "ood_test",
+ "before": {
+  "gpus": [
+   "0, 8315 MiB, 0 %",
+   "1, 0 MiB, 0 %"
+  ],
+  "compute_apps": [
+   "3787428, 8306 MiB"
+  ],
+  "loadavg": [
+   "4.03",
+   "4.15",
+   "8.12"
+  ]
+ },
+ "code_sha256": {
+  "env.py": "521bc34ad2da33d8bf5dd4a9109a1511b5b3142128c6912682b815ed80d9abf9",
+  "scenes.py": "0a952502c18f0d14f1a96a5c7d9924223eb1b354935319a37c2b043ac460c83e",
+  "p3data.py": "ff1044e8d07024178fba8e555474708072c59033bde1d1e925d68e979fb6c8d0",
+  "p3eval.py": "11de1d28d1d53fc91406133ff9ae3929eeaf57149ec44e1972714a7b6fc51120",
+  "train_p3.py": "9b199e7c5944bfd2d804250e6752141f426cbee24515f61306cef86a788b4616",
+  "p3_exp.py": "b8785ee8a15e8e7bbf1023506e7fee9d764f995c53a2caf618e5ba72f4f53571"
+ },
+ "started_utc": "2026-11-21T08:23:51.662787+00:00",
+ "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "plan_sha256": "5c66d685700f2946f77761911bffc18b715d17f24984846bdb9497961086d65d",
+ "after": {
+  "gpus": [
+   "0, 8315 MiB, 0 %",
+   "1, 0 MiB, 0 %"
+  ],
+  "compute_apps": [
+   "3787428, 8306 MiB"
+  ],
+  "loadavg": [
+   "4.56",
+   "4.21",
+   "6.80"
+  ]
+ },
+ "n_records": 40000,
+ "seconds": 366.57079925760627
+}

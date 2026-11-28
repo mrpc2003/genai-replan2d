@@ -1,0 +1,63 @@
+{
+ "rule": "모델마다 기준 구성(DDPM 64단계 K=2 반복 3, 두 후보 MLP K=2, 단일 MLP K=1)으로 2만 회 간격 EMA 체크포인트를 val에서 평가하고, 세 시드 평균 성공률이 가장 높은 업데이트 수를 고른다. 동률이면 적은 업데이트. 세 시드에 같은 업데이트 수를 쓴다. 테스트 분할은 읽지 않는다.",
+ "selection": {
+  "ddpm": {
+   "update": 360000,
+   "val_success_mean": 0.9751851851851852,
+   "val_success_by_seed": {
+    "11": 0.9766666666666666,
+    "29": 0.98,
+    "47": 0.9688888888888889
+   },
+   "base_config": {
+    "K": 2,
+    "repeats": 3
+   },
+   "checkpoints": {
+    "11": "ddpm_s11/ckpt_360000.pt",
+    "29": "ddpm_s29/ckpt_360000.pt",
+    "47": "ddpm_s47/ckpt_360000.pt"
+   },
+   "weights": "ema"
+  },
+  "single": {
+   "update": 80000,
+   "val_success_mean": 0.4222222222222222,
+   "val_success_by_seed": {
+    "11": 0.42,
+    "29": 0.43,
+    "47": 0.4166666666666667
+   },
+   "base_config": {
+    "K": 1,
+    "repeats": 1
+   },
+   "checkpoints": {
+    "11": "single_s11/ckpt_080000.pt",
+    "29": "single_s29/ckpt_080000.pt",
+    "47": "single_s47/ckpt_080000.pt"
+   },
+   "weights": "ema"
+  },
+  "twohead": {
+   "update": 40000,
+   "val_success_mean": 0.958888888888889,
+   "val_success_by_seed": {
+    "11": 0.96,
+    "29": 0.9533333333333334,
+    "47": 0.9633333333333334
+   },
+   "base_config": {
+    "K": 2,
+    "repeats": 1
+   },
+   "checkpoints": {
+    "11": "twohead_s11/ckpt_040000.pt",
+    "29": "twohead_s29/ckpt_040000.pt",
+    "47": "twohead_s47/ckpt_040000.pt"
+   },
+   "weights": "ema"
+  }
+ },
+ "code_rev": "0f2e325"
+}
